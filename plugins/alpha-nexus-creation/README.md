@@ -63,7 +63,7 @@ schema 的真源是 `index.js` 里的 `Config`(一个 `StandardSchemaV1` 校验�
 
 ```bash
 # 1) 装进 web profile(本地路径,file: 协议)
-dsh plugin --profile web add file:/Users/albert/Documents/project/App/Alpha-Nexus-egolite/plugins/alpha-nexus-creation
+dsh plugin --profile web add file:./plugins/alpha-nexus-creation
 
 # 2) 重启 web 服务
 dsh web
@@ -104,7 +104,7 @@ node --check index.js
 node --test test/local.test.mjs
 
 # 用真实 defineTool 编译器跑同一套用例(需要本机装了 dsh)
-DSH_TOOLS_PATH=/Users/albert/.local/opt/node-v24.15.0-darwin-arm64/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-tools/lib/index.js \
+DSH_TOOLS_PATH=/path/to/@deepseek-ai/dsh-tools/lib/index.js \
   node --test test/local.test.mjs
 ```
 

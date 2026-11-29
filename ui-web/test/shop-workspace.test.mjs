@@ -11,7 +11,9 @@ test('shop mode opens a real local operations workspace', async () => {
   const store = await read('../src/store.ts');
 
   assert.match(app, /case 'shop':[\s\S]*<ShopWorkspaceView/);
-  assert.match(layout, /id: 'shop'[\s\S]*label: '经营总览'/);
+  // Shop 入口暂时隐藏：路由与页面保留，但侧栏不再暴露经营总览。
+  assert.match(mode, /SHOP_MODE_ENABLED = false/);
+  assert.doesNotMatch(layout, /id: 'shop'/);
   assert.match(mode, /SHOP_TABS[^;]+shop/s);
   assert.match(store, /mode === 'shop' \? 'shop'/);
 });

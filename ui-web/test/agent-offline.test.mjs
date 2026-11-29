@@ -115,8 +115,8 @@ test('Agent 断网时的模型校验与降级行为（源码契约）', () => {
     assert.match(store, /writeRecoveryState\(\{ activeTab: 'agent', agentDrawerOpen: true \}\)/);
     assert.match(store, /writeRecoveryState\(\{ agentDrawerOpen: false \}\)/);
     assert.match(store, /agentProvider\?: string/);
-    assert.match(store, /AGENT_PRIMARY_PROVIDER_KEY = 'alpha-nexus-egolite-agent-primary-provider-v3'/);
-    assert.match(store, /DEFAULT_AGENT_PROVIDER = 'dsh'/);
+    assert.match(store, /AGENT_PRIMARY_PROVIDER_KEY = 'alpha-nexus-egolite-agent-primary-provider-v4'/);
+    assert.match(store, /DEFAULT_AGENT_PROVIDER = 'opencode'/);
     assert.match(store, /preferredAgentProvider/);
     assert.match(store, /setPreferredAgentProvider/);
     assert.doesNotMatch(drawer, /rememberAgentProvider\(id\)/);

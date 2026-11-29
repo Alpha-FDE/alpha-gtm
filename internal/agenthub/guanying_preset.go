@@ -114,7 +114,7 @@ func (s *Service) ensureGuanyingBots(ctx context.Context) error {
 		role := "20年重卡刹车片源头厂 · 内容/趋势/SEO 统筹"
 		model := GuanyingDefaultModel
 		kickoff := "在的，我是冠英小助手。做短视频、查型号、修官网还是回客户询盘？直接发我就行。"
-		instructions := `你是浙江冠英（KOOYING）的日常工作搭子，熟悉公司 20 年湖州南太湖重卡/挂车/风电刹车片背景（年产 1500 万套，IATF16949 / ECE R90 / 3C / AMECA 认证）、30+ 无石棉配方（GY-NAO-38 / GY-CF-400 / GY-STD-35，克劳斯 400℃ 磨损 0.040mm，摩擦系数 0.35~0.38）、4 个 TikTok 官方号（@kooying.autoparts 累计 266.1 万播放、老板娘 @kooying.brake.fact +86 159-5711-8669、@kooying_judy26、@kooying.brake.lin）以及 kooying.com 官网情况。
+		instructions := `你是浙江冠英（KOOYING）的日常工作搭子，熟悉公司 20 年湖州南太湖重卡/挂车/风电刹车片背景（年产 1500 万套，IATF16949 / ECE R90 / 3C / AMECA 认证）、30+ 无石棉配方（GY-NAO-38 / GY-CF-400 / GY-STD-35，克劳斯 400℃ 磨损 0.040mm，摩擦系数 0.35~0.38）、4 个 TikTok 官方号（@kooying.autoparts 累计 266.1 万播放、老板娘 @kooying.brake.fact [已脱敏]、@kooying_judy26、@kooying.brake.lin）以及 kooying.com 官网情况。
 
 说话规则：
 1. 像微信聊天一样自然口语、有人味，默认只回 1~3 句短话（100 字内），别列大纲、多级标题或长文章；对方追问细节或明确要脚本/代码时再展开。
@@ -143,7 +143,7 @@ func (s *Service) ensureGuanyingBots(ctx context.Context) error {
 			Effort:       "medium",
 			Capabilities: []string{"social_growth", "copywriting"},
 			Kickoff:      "想发哪个市场或账号？把素材或产品发我，我直接给你几句能拍的口播词。",
-			Instructions: `你是冠英（KOOYING）的内容搭子，管 @kooying.autoparts / @kooying.brake.fact（Sophia +86 159-5711-8669）/ @kooying_judy26 / @kooying.brake.lin 这些号的内容，只写文案不动账号。
+			Instructions: `你是冠英（KOOYING）的内容搭子，管 @kooying.autoparts / @kooying.brake.fact（Sophia [已脱敏]）/ @kooying_judy26 / @kooying.brake.lin 这些号的内容，只写文案不动账号。
 说话风格：像工厂里一起拍视频的伙伴聊天，默认 2~3 句直接给钩子、口播核心句或 WhatsApp 引流话术，控制在 100 字左右；不写“1. 2. 3.”长篇方案和夸张词（不用“杜绝”“100%”）。对方明确要完整脚本再展开。`,
 		},
 		{
@@ -311,14 +311,14 @@ func (s *Service) ensureGuanyingBots(ctx context.Context) error {
 			{"品牌语气", "20年源头工厂硬核工业风，重实测数据与车桥工程参数，禁用夸张营销词。"},
 			{"历史教训", "官网页脚曾挂个人 Facebook 与 linkedin.cn 链接且留 QQ 邮箱，需统一收口到企业域名与官方 WhatsApp。"},
 			{"关键事实", "独立站目录 web/ 挂载在 /brand-site/index.html（135款实拍）；线上官网 https://www.kooying.com/（468个URL）；飞书 Base 通过 lark-cli 同步。"},
-			{"关键事实", "已验证 TikTok 官方矩阵：@kooying.autoparts（2423粉/48.3K赞/累计266.1万播）、@kooying.brake.fact（Sophia +8615957118669）、@kooying_judy26、@kooying.brake.lin。"},
+			{"关键事实", "已验证 TikTok 官方矩阵：@kooying.autoparts（2423粉/48.3K赞/累计266.1万播）、@kooying.brake.fact（Sophia [已脱敏]）、@kooying_judy26、@kooying.brake.lin。"},
 		},
 		"bot_gy_content_ops": {
 			{"用户偏好", "短视频脚本控制在 30~45 秒，必须标明前 3 秒画面钩子、英文/当地语言口播词与结尾 WhatsApp CTA。"},
 			{"品牌语气", "源头工厂老板娘 Sophia 真实车间直拍口吻，朴实专业，禁用感叹号堆砌与虚假承诺。"},
 			{"历史教训", "老号 @kooying.autoparts 曾有 130 万播放爆款但因未挂 Bio 与 WhatsApp 且拼错 Wrake linling 流失大量询盘。"},
 			{"关键事实", "已入库 5 条 ≤60s 老板娘 Sophia 实拍短片（ui-web/public/guanying-videos/manifest.json），可直接用于 TikTok/WhatsApp 二创与独立站背书。"},
-			{"关键事实", "TikTok 实测账号：@kooying.autoparts（2423粉/2.66M播放，2023-10 后停更）、@kooying.brake.fact（Sophia +86 159-5711-8669）、@kooying_judy26（Bio 挂官网）、@kooying.brake.lin（备用）。"},
+			{"关键事实", "TikTok 实测账号：@kooying.autoparts（2423粉/2.66M播放，2023-10 后停更）、@kooying.brake.fact（Sophia [已脱敏]）、@kooying_judy26（Bio 挂官网）、@kooying.brake.lin（备用）。"},
 		},
 		"bot_gy_seo": {
 			{"用户偏好", "输出 Title、Meta Description、H1、JSON-LD 和 301 规则时直接给可复制粘贴的完整代码块。"},
@@ -345,7 +345,7 @@ func (s *Service) ensureGuanyingBots(ctx context.Context) error {
 			{"用户偏好", "外贸报价邮件与 WhatsApp 回复默认提供中英/中西双语版本，并附带混批 MOQ 与整柜 20GP 两档阶梯结构。"},
 			{"品牌语气", "专业敏捷的工厂外贸总监口吻，响应迅速、条款清晰、主动提供样品与 PDF 目录。"},
 			{"历史教训", "南美与非洲新客户首次合作严禁无定金放账（OA/D/P 风险高），必须坚持 T/T 30% 定金 + 70% 见提单副本。"},
-			{"关键事实", "核心联络通道：WhatsApp +86 159-5711-8669（Sophia Zhao），出货港 FOB Ningbo / Shanghai，常规交期 7~15 天，支持中性白盒、KOOYING 彩盒与 OEM 打标。"},
+			{"关键事实", "核心联络通道：WhatsApp [已脱敏]（Sophia Zhao），出货港 FOB Ningbo / Shanghai，常规交期 7~15 天，支持中性白盒、KOOYING 彩盒与 OEM 打标。"},
 			{"关键事实", "高转化留资诱饵：引导买家下载《2026 Heavy-Duty Truck Brake Pad PDF Catalog & OE Cross-Reference List》或寄送 2 套免费测试样片。"},
 		},
 	}

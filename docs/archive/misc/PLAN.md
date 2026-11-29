@@ -111,4 +111,4 @@ Human
 - 批量任务失败后能 `--resume`。
 - UI 能添加账号、显示账号、人工登录接管、查看批量任务、日志和基础设置。
 - 失败任务保存截图、DOM 快照、错误码。
-- 能从 `/Users/albert/.TurboPush/data.db` 导入通用数据。
+- 能从 `~/.TurboPush/data.db` 导入通用数据。

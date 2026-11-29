@@ -363,6 +363,13 @@ func (w *boundedProbeBuffer) Write(p []byte) (int, error) {
 	return originalLength, nil
 }
 
+// VideoProbeAvailable reports whether strict video validation can run on this
+// machine. Tests that assert the happy path should skip instead of failing when
+// ffprobe is not installed (minimal CI images, fresh developer machines).
+func VideoProbeAvailable() bool {
+	return localFFprobePath() != ""
+}
+
 // ProbeDecodableVideo validates one explicit local video and fails closed when
 // ffprobe cannot prove that it contains a real, non-empty video stream. Errors
 // intentionally omit the local path and ffprobe output.

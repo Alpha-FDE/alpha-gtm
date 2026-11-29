@@ -873,7 +873,7 @@ export const GuanyingDatabaseView: React.FC = () => {
                     onClick={() => {
                       setAgentDraft({
                         mode: 'chat',
-                        message: `请基于老板娘 Sophia 这条实拍素材（${v.title}，时长 ${v.duration_sec}s，原链接：${v.source_url}），为中东/非洲重卡车队与维修门店二创 1 套 45 秒英西双语短视频口播分镜，并给出结尾引导发 WVA/尺寸到 WhatsApp +86 159-5711-8669 的 CTA 钩子。\n参考配文：${v.suggested_caption}`,
+                        message: `请基于老板娘 Sophia 这条实拍素材（${v.title}，时长 ${v.duration_sec}s，原链接：${v.source_url}），为中东/非洲重卡车队与维修门店二创 1 套 45 秒英西双语短视频口播分镜，并给出结尾引导发 WVA/尺寸到 WhatsApp [已脱敏] 的 CTA 钩子。\n参考配文：${v.suggested_caption}`,
                       });
                       setActiveTab('bot');
                     }}
@@ -1042,7 +1042,7 @@ const KOOYING_SEO_GATE_CHECKS: SEOGateCheck[] = [
   { gate: '可渲染与要素', item: '首页 <title> 与 <meta description>', status: 'pass', detail: '首页 Title 56 字符、Description 159 字符；但产品详情页普遍 73-78 字符超时截断且套用静态模板' },
   { gate: '可渲染与要素', item: 'URL Slug 与 Title 英文拼写规范', status: 'fail', detail: '发现 16 处高危拼写硬伤：trcuk(5)、beake(3)、fiction(2)、btake-lining(1)、mercedsbenz、trailor、ivceo(2)、-for.html 截断' },
   { gate: '可渲染与要素', item: '图片 width/height 防 CLS 尺寸属性', status: 'warn', detail: '首页 36 张图片全部缺失显式宽高属性，存在首屏布局偏移风险' },
-  { gate: '结构化与性能', item: '首页与产品页 Schema.org JSON-LD', status: 'warn', detail: '首页缺 @context 且写为 "query-Input" / "Jenny Ji: 2217726858@qq.com"；产品页写为大写 "Offers" 且价格为 0.0 失效' },
+  { gate: '结构化与性能', item: '首页与产品页 Schema.org JSON-LD', status: 'warn', detail: '首页缺 @context 且写为 "query-Input" / "Jenny Ji: [已脱敏]"；产品页写为大写 "Offers" 且价格为 0.0 失效' },
   { gate: '结构化与性能', item: 'GEO / llms.txt 实体引用规范', status: 'warn', detail: '/llms.txt 最外层被 CMS 包裹 HTML <pre> 标签，且未突出 400C 磨损 0.040mm 与 WVA 互换表' },
 ];
 

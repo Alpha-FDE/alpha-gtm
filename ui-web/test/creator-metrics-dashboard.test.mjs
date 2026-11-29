@@ -81,8 +81,9 @@ test('AI review receives only selected browser verified evidence after explicit 
   assert.match(dashboard, /followers_verified\s*\?\s*item\.followers\s*:\s*null/);
 });
 
-test('account data has a dedicated workspace', () => {
-  assert.match(layout, /id: 'analytics'/);
-  assert.match(layout, /label: '账号数据'/);
-  assert.match(layout, /defaultTab: 'xhs-data'/);
+test('account data stays reachable at its dedicated route', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const routes = await readFile(new URL('../src/lib/routes.ts', import.meta.url), 'utf8');
+  assert.match(app, /case 'xhs-data':\s*return <XHSDataDashboardView/);
+  assert.match(routes, /'xhs-data': 'analytics'/);
 });

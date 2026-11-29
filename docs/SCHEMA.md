@@ -328,7 +328,7 @@ CREATE TABLE publish_jobs (
 来源：
 
 ```text
-/Users/albert/.TurboPush/data.db
+~/.TurboPush/data.db
 ```
 
 当前安全映射：

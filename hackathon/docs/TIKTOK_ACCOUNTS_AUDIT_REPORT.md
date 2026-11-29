@@ -1,6 +1,6 @@
 # 浙江冠英（KOOYING）TikTok 账号矩阵全景核查与全量作品数据分析报告
 
-> 核查时间：2026-11-21｜数据来源：`ego-browser` 实时主页采集 + `yt-dlp` 逐条元数据抓取（原始数据见 [`tiktok_accounts_data.json`](file:///Users/albert/Documents/project/bisai/intercity-hack-huzhou/hackathon/docs/tiktok_accounts_data.json)）
+> 核查时间：2026-11-21｜数据来源：`ego-browser` 实时主页采集 + `yt-dlp` 逐条元数据抓取（原始数据见 ``tiktok_accounts_data.json``）
 
 ## 1. 结论先行
 
@@ -14,10 +14,10 @@
 
 | 序号 | 账号 Handle | 主页名称 | 归属角色 | 粉丝 / 获赞 | 作品数 | 实测总播放 | 活跃周期 | 主页截图 |
 |---:|---|---|---|---|---:|---:|---|---|
-| 1 | [`@kooying.brake.fact`](https://www.tiktok.com/@kooying.brake.fact) | Kooying brake factory boss | 老板娘 Sophia 主号（含 WhatsApp +86 159-5711-8669） | 73 粉 / 65 赞 | 13 | 1,618 | 2025-10-13 ~ 2026-02-08 | [tk-profile-1-kooying.brake.fact.png](file:///Users/albert/Documents/project/shots/tk-profile-1-kooying.brake.fact.png) |
-| 2 | [`@kooying_judy26`](https://www.tiktok.com/@kooying_judy26) | kooying_judy26 | 外贸业务 / Judy 号（含官网 www.kooying.com） | 3 粉 / 17 赞 | 16 | 1,283 | 2026-01-30 ~ 2026-07-21 | [tk-profile-2-kooying_judy26.png](file:///Users/albert/Documents/project/shots/tk-profile-2-kooying_judy26.png) |
-| 3 | [`@kooying.autoparts`](https://www.tiktok.com/@kooying.autoparts) | KOOYING | 冠英早期主力英文官方号（KOOYING 吉祥物 Logo） | 2423 粉 / 48.3K 赞 | 19 | 2,661,068 | 2023-05-18 ~ 2023-10-12 | [tk-profile-3-kooying.autoparts.png](file:///Users/albert/Documents/project/shots/tk-profile-3-kooying.autoparts.png) |
-| 4 | [`@kooying.brake.lin`](https://www.tiktok.com/@kooying.brake.lin) | Kooying brake li ning | 老板娘红标备用号（含 +86 159-5711-8669） | 0 粉 / 1 赞 | 1 | 60 | 2024-08-06 ~ 2024-08-06 | [tk-profile-4-kooying.brake.lin.png](file:///Users/albert/Documents/project/shots/tk-profile-4-kooying.brake.lin.png) |
+| 1 | [`@kooying.brake.fact`](https://www.tiktok.com/@kooying.brake.fact) | Kooying brake factory boss | 老板娘 Sophia 主号（含 WhatsApp [已脱敏]） | 73 粉 / 65 赞 | 13 | 1,618 | 2025-10-13 ~ 2026-02-08 | `tk-profile-1-kooying.brake.fact.png` |
+| 2 | [`@kooying_judy26`](https://www.tiktok.com/@kooying_judy26) | kooying_judy26 | 外贸业务 / Judy 号（含官网 www.kooying.com） | 3 粉 / 17 赞 | 16 | 1,283 | 2026-01-30 ~ 2026-07-21 | `tk-profile-2-kooying_judy26.png` |
+| 3 | [`@kooying.autoparts`](https://www.tiktok.com/@kooying.autoparts) | KOOYING | 冠英早期主力英文官方号（KOOYING 吉祥物 Logo） | 2423 粉 / 48.3K 赞 | 19 | 2,661,068 | 2023-05-18 ~ 2023-10-12 | `tk-profile-3-kooying.autoparts.png` |
+| 4 | [`@kooying.brake.lin`](https://www.tiktok.com/@kooying.brake.lin) | Kooying brake li ning | 老板娘红标备用号（含 [已脱敏]） | 0 粉 / 1 赞 | 1 | 60 | 2024-08-06 ~ 2024-08-06 | `tk-profile-4-kooying.brake.lin.png` |
 
 ### 已核查排除的同名个人号（非冠英业务资产）
 
@@ -30,16 +30,16 @@
 
 | 账号 | 可统计视频数 | 总播放 | 中位数播放 | 最高单条播放 | 总点赞 | 总评论 | 总转发 | 中位时长(s) | 主页 Bio 转化链路 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| `@kooying.brake.fact` | 10 / 13 | 1,618 | 162 | 248 | 61 | 3 | 0 | 33.5s | 20 year experience of developing and producing brake pads and brake linings.wish to cooperate with you.Sophia +8615957118669 |
+| `@kooying.brake.fact` | 10 / 13 | 1,618 | 162 | 248 | 61 | 3 | 0 | 33.5s | 20 year experience of developing and producing brake pads and brake linings.wish to cooperate with you.Sophia [已脱敏] |
 | `@kooying_judy26` | 16 / 16 | 1,283 | 96 | 154 | 17 | 0 | 0 | 25.5s | www.kooying.com / we are source factory of brake linings and pads.Please contact. |
 | `@kooying.autoparts` | 19 / 19 | 2,661,068 | 1,797 | 1,300,000 | 44,200 | 1,991 | 5,959 | 26s | 尚无个人简介。 |
-| `@kooying.brake.lin` | 1 / 1 | 60 | 60 | 60 | 1 | 0 | 0 | 225s | Brake lining / Brake pad / +86 159 5711 8669 |
+| `@kooying.brake.lin` | 1 / 1 | 60 | 60 | 60 | 1 | 0 | 0 | 225s | Brake lining / Brake pad / [已脱敏] |
 
 ## 4. 全量 49 条作品逐条抓取明细
 
 ### 4.1 [`@kooying.brake.fact`](https://www.tiktok.com/@kooying.brake.fact) — Kooying brake factory boss（共 13 条）
 
-- **简介**：`20 year experience of developing and producing brake pads and brake linings.wish to cooperate with you.Sophia +8615957118669`｜**粉丝**：`73`｜**主页点赞**：`65`
+- **简介**：`20 year experience of developing and producing brake pads and brake linings.wish to cooperate with you.Sophia [已脱敏]`｜**粉丝**：`73`｜**主页点赞**：`65`
 
 | # | 发布时间 (UTC) | 类型 | 时长 | 播放 | 点赞 | 评论 | 转发 | 文案 / 主题摘要 | 作品链接 |
 |---:|---|---|---:|---:|---:|---:|---:|---|---|
@@ -108,7 +108,7 @@
 
 ### 4.4 [`@kooying.brake.lin`](https://www.tiktok.com/@kooying.brake.lin) — Kooying brake li ning（共 1 条）
 
-- **简介**：`Brake lining / Brake pad / +86 159 5711 8669`｜**粉丝**：`0`｜**主页点赞**：`1`
+- **简介**：`Brake lining / Brake pad / [已脱敏]`｜**粉丝**：`0`｜**主页点赞**：`1`
 
 | # | 发布时间 (UTC) | 类型 | 时长 | 播放 | 点赞 | 评论 | 转发 | 文案 / 主题摘要 | 作品链接 |
 |---:|---|---|---:|---:|---:|---:|---:|---|---|
@@ -122,14 +122,14 @@
 
 3. **抖音（302 作品）与 TikTok（49 作品）严重脱节**：老板娘抖音 `zyf0571` 已沉淀 302 条高质量工厂/广交会发车/客户签约实拍，但 TikTok 四账号合计仅 49 条且 2026-07 以后全部处于停更状态；大量海外热门题材（中国制造网外贸分享、广交会发货实录、新能源商用车摩擦配方升级）尚未同步到 TikTok。
 
-4. **评论区与 Bio 转化承接断点**：`@kooying.autoparts` 单条爆款下累积 1,936 条评论与 5,600 次转发，却未置顶 WhatsApp `+86 159-5711-8669`、WVA/尺寸 30 秒报价入口，也未接通 7×24 跨时差 AI 评论/私信捕手；`@kooying_judy26` 仅留裸域名未写 WhatsApp，导致移动端买家流失。
+4. **评论区与 Bio 转化承接断点**：`@kooying.autoparts` 单条爆款下累积 1,936 条评论与 5,600 次转发，却未置顶 WhatsApp `[已脱敏]`、WVA/尺寸 30 秒报价入口，也未接通 7×24 跨时差 AI 评论/私信捕手；`@kooying_judy26` 仅留裸域名未写 WhatsApp，导致移动端买家流失。
 
 ## 6. 面向冠英 AI+GTM 赛道的 4 步可落地优化动作
 
-1. **立即盘活 [`@kooying.autoparts`](https://www.tiktok.com/@kooying.autoparts)（优先级 P0）**：补全官方 Bio（`Zhejiang Kooying · 20Y Heavy-Duty Brake Lining Factory | IATF16949 & 400C 0.040mm Wear | WhatsApp +86 159-5711-8669 | www.kooying.com`），不要再另起炉灶开新号；可与老板娘 IP `@kooying.brake.fact` 双向 `@` 联动导流。
+1. **立即盘活 [`@kooying.autoparts`](https://www.tiktok.com/@kooying.autoparts)（优先级 P0）**：补全官方 Bio（`Zhejiang Kooying · 20Y Heavy-Duty Brake Lining Factory | IATF16949 & 400C 0.040mm Wear | WhatsApp [已脱敏] | www.kooying.com`），不要再另起炉灶开新号；可与老板娘 IP `@kooying.brake.fact` 双向 `@` 联动导流。
 
 2. **用实测数据 + 车桥型号重构英文脚本（替代泛标签）**：从 `#fyp #foryou` 转向真实海外买家长尾词 `#brakepads #brakelinings #WVA29087 #BPW #HOWO #Shacman #Hande35T #truckmaintenance`，结合 `GY-NAO-38` 400℃ 台架磨损仅 `0.040mm`（行业参照 `0.085mm`）实测背书。
 
 3. **建立“抖音日更 → AI 英西阿语切片 → TikTok 双号分发”流水线**：通过本工作台的 **短视频与内容运营 + 出海内容专家 Bot**，自动把老板娘抖音 1 分钟以内实拍转为无拼写错误的英/西双语配文，保持每周 3–4 更稳定节奏。
 
-4. **评论区 + Bio 引流至 30 秒选型报价闭环**：所有置顶视频 CTA 统一引导买家发送 `WVA / Axle Photo / Outer Arc × Width × Holes` 到 WhatsApp `+86 159-5711-8669` 或独立站询盘表单，直接接入工作台 **跨时差询盘防漏单 + 飞书多维表格**。
+4. **评论区 + Bio 引流至 30 秒选型报价闭环**：所有置顶视频 CTA 统一引导买家发送 `WVA / Axle Photo / Outer Arc × Width × Holes` 到 WhatsApp `[已脱敏]` 或独立站询盘表单，直接接入工作台 **跨时差询盘防漏单 + 飞书多维表格**。

@@ -23,6 +23,15 @@ jobs:
           go-version-file: go.mod
           cache: true
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      # 视频上传/成片测试用 ffprobe 做“可解码”校验；缺了它这些用例会
+      # 正确地 fail-closed。显式安装，避免依赖 runner 镜像的默认软件清单。
+      - name: 安装 ffprobe
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+
       - name: 编译
         run: go build ./...
 

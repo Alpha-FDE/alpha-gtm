@@ -397,6 +397,7 @@ func TestAIImageMultipartUploadRequiresLoopbackSameOrigin(t *testing.T) {
 }
 
 func TestAIImageMultipartUploadsImageAndRealVideo(t *testing.T) {
+	requireVideoProbe(t)
 	dataDir := t.TempDir()
 	server, err := NewServer(config.Config{DataDir: dataDir, UIPort: 0, AIImageEnabled: true})
 	if err != nil {

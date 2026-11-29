@@ -1,79 +1,121 @@
-# 湖州冠英FDE解决方案 + 出海GTM Harness
+# Alpha-Nexus
 
-> AlphaGTM · INTERCITY HACK 湖州场 · AI+GTM 赛道 · 命题企业：浙江冠英
+[简体中文](README_ZH.md) · [Alpha-FDE](https://github.com/Alpha-FDE) · [alphafde.cn](https://alphafde.cn)
 
-一个人，运营 30 国账号。
+Local-first, AI-native social media operations. One operator can run a multi-market account matrix: content production, account operations, trend research and publishing decisions share a single capability surface, while the judgement calls stay human.
 
-内容生产、账号运营交给 AI；型号、客户、报价这些要判断的事，还是人来做。
+Everything runs on your machine. The management UI is served at `http://127.0.0.1:17421`, state lives in SQLite, and browser work happens inside EgoLite Spaces that you can take over at any time. There is no cloud backend, no multi-tenant service and no public UI.
 
-![封面](show/alphagtm/shots/slide-01.png)
+## What it does
 
----
+- Account matrix. Real logged-in identities and their Page / Instagram assets, grouped into durable EgoLite Spaces. One Space per task, serial platform work, at most three non-internal tabs.
+- Content operations. Drafts, media library, calendar and a shared knowledge base, all stored locally with paths and metadata only.
+- Trend radar. Periodic platform collection through a local radar worker, with creator and keyword tracking.
+- Material fission. One source clip can be cut into localized vertical videos with burned-in subtitles.
+- Controlled publishing. A catalog of 23 platforms; every entry except `custom` has an explicit dry-run contract. Real submission only after a frozen single-target plan and a single submit-bound approval.
+- Human takeover. Login, 2FA and checkpoint flows stop at a real page and wait for you. Passwords and cookies are never stored or exported.
 
-## 冠英卡在哪
+## Showcase
 
-浙江冠英做商用车刹车片，一年产 1500 万套，卖到 30 多个国家。有产品、有客户，就是数据没串起来。
+The project began as an AI+GTM hackathon build for a commercial-vehicle brake manufacturer. The case materials, roadshow deck and demo clips live in [`show/`](show/).
 
-- 一天十来条询价，每条翻材质、核型号，报一次价要 2 小时
-- 客户在汽配店问「我这车用哪片刹车片」，销售当场答不上，得让人拍车桥、寄样件
-- 不是主机厂配套厂，没有 OE 编码；车桥换过一次就锁不住型号，同款在不同厂家编码还不一样
-- 海关数据搜出来一屏贸易公司，社媒线索不准，评论私信被时差和刷屏冲掉
-- 一个 2423 粉、266 万播放的老号 2023 年停更了，302 条工厂实拍还留在国内
+- Roadshow: <https://alphagtm.pages.dev/>
+- Online demo: <https://modelscope.cn/studios/cp1024/Alpha_gtm>
+- Deck and PDF: [`show/deck/`](show/deck/)
 
-![痛点](show/alphagtm/shots/slide-02.png)
+The showcase is customer-specific demo material, not part of the reusable control plane.
 
----
+## Architecture
 
-## 我们做了五件事
+```text
+Workflow / Tool Agent / CLI / local web UI
+                    |
+                    v
+        tools.Registry + local HTTP API
+                    |
+                    v
+   SQLite + domain services + EgoRuntime / EgoSpaceService
+                    |
+                    v
+        ego-browser nodejs + EgoLite Space
+```
 
-1. **数据打通** — 产品、客户、内容接成一套，人和 AI 用同一份数据
-2. **趋势雷达** — 看平台在热什么，哪条内容带来了线索
-3. **素材裂变** — 一条中文原片，做成 30 条本地语言成片，字幕烧好直接发
-4. **账号统一管** — 国内外平台账号、权限、发布节奏放在一处
-5. **SEO 优化** — 按型号建页，让客户搜得到，带来自然流量
+The Go control plane is the source of truth. The React UI, the CLI and agents call the same tool registry; none of them carries its own publishing logic.
 
-一条线索进来，最后落到「这个车型用哪个型号、报价依据是什么」。
+- Control plane: Go 1.26, `cmd/alpha-nexus-egolite`
+- Data: SQLite via `modernc.org/sqlite` (pure Go, no CGO), default `~/.alpha-nexus-egolite/`
+- Browser runtime: `internal/egolite` with reviewed helpers only; product code never launches Chromium or manages CDP ports
+- Frontend: React 19, TypeScript, Vite, Tailwind in `ui-web/`
 
----
+## Platform coverage
 
-## 一条原片，30 条成片
+The catalog has 23 entries. Availability is deliberately uneven:
 
-中文原片进去，出来英语、印尼语、法语……30 条竖屏成片。30 条全链路成本 **¥3**。
+| Tier | Platforms | Boundary |
+| --- | --- | --- |
+| Browser automation attempt | Instagram, Facebook | dry-run plus best effort; real-account acceptance still pending |
+| Supervised manual takeover | Xiaohongshu and 16 other creator backends | dry-run plus opening the target account; never clicks publish |
+| Controlled browser submit | YouTube, TikTok | prepares only; final click requires a frozen single-target plan and one submit-bound approval |
+| API placeholder | X, legacy YouTube/TikTok adapters | dry-run only; live mode fails closed |
+| Not publishable | custom | no creator backend or trusted connector |
 
-![英语 / 印尼语 / 法语三条成片](show/alphagtm/shots/alphagtm-fission.gif)
+A catalog entry or a passing dry-run is not the same as an accepted real post. The project reports only what it can prove.
 
----
+## Quick start
 
-## 真机界面
+Requirements: Go 1.26+, Node.js 22+ (CI uses 24). `ffmpeg` is optional and only needed for local video validation.
 
-产品已经在本机跑起来：飞书数据同步、BOT 团队、趋势雷达、账号管理。
+Build the frontend and cross-platform binaries:
 
-![Harness 界面](show/alphagtm/shots/slide-08.png)
+```bash
+./build.sh
+```
 
----
+Run from source:
 
-## 技术栈：强后端，不是套壳
+```bash
+go run ./cmd/alpha-nexus-egolite init --data-dir ~/.alpha-nexus-egolite
+go run ./cmd/alpha-nexus-egolite ui serve --port 17421
+```
 
-这不是「前端写个界面、后端转发一下」的套壳项目。真正的业务逻辑在 **Go** 里跑：账号矩阵、发布状态机、批量队列、平台契约、SQLite 状态、EgoLite Space 调度，全部是后端实现。
+Then open `http://127.0.0.1:17421`.
 
-| 层 | 技术 | 规模 / 边界 |
-|---|---|---|
-| **后端主栈** | **Go 1.26** | **702 个 Go 文件、约 22 万行** |
-| 数据库 | SQLite（`modernc.org/sqlite`，纯 Go，无 CGO） | 本地单机，状态在 `~/.alpha-nexus-egolite/` |
-| 浏览器控制 | `chromedp`（CDP）+ 平台 Publisher 契约 | 发布前准备、受限提交，不裸管浏览器 |
-| CLI / 能力目录 | `cobra` + 统一 Tool Registry | CLI、Tool Agent、UI 共用同一能力面 |
-| 前端 | React 19 + TypeScript 6 + Vite 8 + Tailwind 4 | 只是本地管理界面（`ui-web/`），不承载业务规则 |
-| 桌面壳（可选） | Wails v2 | 默认只跑浏览器版管理界面 |
-| 视频编码 | Rust（`rust/screen-encode`） | 素材处理侧工具 |
+For frontend development:
 
-一句话：**业务在 Go，界面在 TS**。前端只调用本地 HTTP API / Registry，不写独立发布逻辑；换掉前端也不影响业务跑。
+```bash
+cd ui-web
+npm install
+npm run dev
+```
 
----
+## Tests
 
-## 看完整方案
+```bash
+go build ./...
+go vet ./internal/...
+go test -p 1 ./internal/...
 
-- **10 页路演**：<https://alphagtm.pages.dev/>
-- **在线体验**：<https://modelscope.cn/studios/cp1024/Alpha_gtm>
-- **PPT / PDF**：见 [`show/deck/`](show/deck/)
+cd ui-web
+pnpm install --frozen-lockfile
+pnpm run build
+node --test test/*.test.mjs
+```
 
-![扫码](show/alphagtm/shots/slide-10.png)
+End-to-end tests that drive the real UI live in `e2e/` and are documented in [`docs/E2E_PLAYWRIGHT.md`](docs/E2E_PLAYWRIGHT.md).
+
+## Documentation
+
+| Topic | Document |
+| --- | --- |
+| Code map | [`docs/MAP.md`](docs/MAP.md) |
+| Workflow and tool contract | [`docs/AGENT_WORKFLOW.md`](docs/AGENT_WORKFLOW.md) |
+| Data schema | [`docs/SCHEMA.md`](docs/SCHEMA.md) |
+| CLI | [`docs/CLI.md`](docs/CLI.md) |
+| EgoLite matrix operations | [`docs/EGOLITE_MATRIX_OPERATIONS.md`](docs/EGOLITE_MATRIX_OPERATIONS.md) |
+| Contribution rules | [`AGENTS.md`](AGENTS.md) |
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).
+
+Copyright 2026 Alpha-FDE.

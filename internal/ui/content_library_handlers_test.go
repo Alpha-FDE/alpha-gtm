@@ -17,7 +17,17 @@ import (
 	"testing"
 
 	"alpha-nexus-egolite/internal/config"
+	"alpha-nexus-egolite/internal/media"
 )
+
+// requireVideoProbe skips strict-video tests when ffprobe is unavailable, so a
+// minimal developer machine or CI image does not report a false regression.
+func requireVideoProbe(t *testing.T) {
+	t.Helper()
+	if !media.VideoProbeAvailable() {
+		t.Skip("ffprobe is not available")
+	}
+}
 
 func TestContentLibraryConfigDefaultsToDataDir(t *testing.T) {
 	dataDir := t.TempDir()
@@ -151,6 +161,7 @@ func TestContentLibraryDirectorySurvivesOtherConfigUpdates(t *testing.T) {
 }
 
 func TestContentLibraryVideoUploadCopiesIntoManagedFolder(t *testing.T) {
+	requireVideoProbe(t)
 	dataDir := t.TempDir()
 	server, err := NewServer(config.Config{DataDir: dataDir, UIPort: 0})
 	if err != nil {
@@ -226,6 +237,7 @@ func TestContentLibraryVideoUploadCopiesIntoManagedFolder(t *testing.T) {
 }
 
 func TestContentLibraryVideoUploadRejectsExistingSymlink(t *testing.T) {
+	requireVideoProbe(t)
 	dataDir := t.TempDir()
 	server, err := NewServer(config.Config{DataDir: dataDir, UIPort: 0})
 	if err != nil {

@@ -4,13 +4,11 @@ import test from 'node:test';
 
 const drawer = await readFile(new URL('../src/components/AgentDrawer.tsx', import.meta.url), 'utf8');
 
-test('model switcher names the real source (next) instead of the DeepSeek whale', () => {
-  // `custom` 是 openainext14（next）供应商的 alpha-nexus-llm/* 模型，运行时由
-  // OpenCode 适配器执行；下拉里写 next + 工具名，不再借用 DeepSeek 品牌。
+test('model switcher names the real source (next / DeepSeek) for each provider', () => {
+  // `custom` 是 next 供应商；`opencode` 组由 OpenCode 适配器执行，文案明确
+  // 标注 NEXT · DeepSeek，避免把执行工具与模型品牌混为一谈。
   assert.match(drawer, /custom: \{ name: 'next'/);
-  assert.doesNotMatch(drawer, /deepseek-logo\.svg/);
-  assert.doesNotMatch(drawer, /alt: 'DeepSeek'/);
-  assert.match(drawer, /custom: \{ name: 'next', badge: 'N'/);
+  assert.match(drawer, /opencode: \{ name: 'NEXT · DeepSeek'/);
   assert.match(drawer, /dsh: \{ name: 'DSH', badge: 'D' \}/);
   assert.match(drawer, /alpha: \{ name: 'Alpha Agent', badge: 'A' \}/);
 });
@@ -21,7 +19,7 @@ test('every provider group says which coding tool runs it', () => {
   assert.match(drawer, /claude: \{ name: 'Claude Code'/);
   assert.match(drawer, /kimi: \{ name: 'Kimi Code'/);
   assert.match(drawer, /codebuddy: \{ name: 'CodeBuddy Code'/);
-  assert.match(drawer, /opencode: \{ name: 'OpenCode'/);
+  assert.match(drawer, /opencode: \{ name: 'NEXT · DeepSeek'/);
 });
 
 test('each coding agent keeps its own group even before a model is verified', () => {

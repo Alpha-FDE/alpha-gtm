@@ -14,14 +14,15 @@ test('后台抽屉只在打开时才轮询任务与事件', async () => {
   assert.match(source, /open && tab === 'history' \? 'api\/jobs\/events\/all' : null/);
 });
 
-test('抽屉角标区分进行中、失败与空闲三种状态', async () => {
+test('抽屉用标签页和失败图标区分状态，不再悬浮压住内容', async () => {
   const source = await read(drawerPath);
 
-  assert.match(source, /data-testid="background-drawer-trigger"/);
+  assert.match(source, /data-testid="background-drawer-tab-running"/);
+  assert.match(source, /data-testid="background-drawer-tab-history"/);
   assert.match(source, /进行中/);
-  assert.match(source, /失败/);
-  assert.match(source, /animate-spin/);
   assert.match(source, /AlertTriangle/);
+  // 右下角浮标已移除：它固定悬浮会压住输入框与最后一屏内容。
+  assert.doesNotMatch(source, /background-drawer-trigger/);
 });
 
 test('抽屉展开状态持久化，并可用 Esc 收起', async () => {
@@ -30,7 +31,7 @@ test('抽屉展开状态持久化，并可用 Esc 收起', async () => {
   assert.match(source, /const OPEN_KEY = 'alpha\.backgroundDrawer\.open'/);
   assert.match(source, /localStorage\.setItem\(OPEN_KEY/);
   assert.match(source, /event\.key === 'Escape'/);
-  assert.match(source, /aria-expanded=\{open\}/);
+  assert.match(source, /\{open \? \(/);
 });
 
 test('事件列表用真实字段名渲染，不猜 camelCase', async () => {

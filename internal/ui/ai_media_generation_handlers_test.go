@@ -228,6 +228,7 @@ func TestAIMediaGenerationUsesExplicitValidatedModelAndOutputSize(t *testing.T) 
 }
 
 func TestAIMediaVideoBatchUsesSelectedPortraitSize(t *testing.T) {
+	requireVideoProbe(t)
 	server, fake := newAIMediaGenerationTestServer(t)
 	recorder := callAIImageAPI(t, server, http.MethodPost, "/api/ai-image/generations/batch", map[string]any{
 		"request_id":  "gen-video-portrait-batch-0001",
@@ -262,6 +263,7 @@ func TestAIMediaVideoBatchUsesSelectedPortraitSize(t *testing.T) {
 }
 
 func TestAIMediaVideoDurationTenUses241FramesAndSurvivesResponse(t *testing.T) {
+	requireVideoProbe(t)
 	server, fake := newAIMediaGenerationTestServer(t)
 	recorder := callAIImageAPI(t, server, http.MethodPost, "/api/ai-image/generations", map[string]any{
 		"request_id":       "gen-video-duration-api-0001",
@@ -296,6 +298,7 @@ func TestAIMediaVideoDurationTenUses241FramesAndSurvivesResponse(t *testing.T) {
 }
 
 func TestAIMediaVideoDurationParticipatesInIdempotencyHash(t *testing.T) {
+	requireVideoProbe(t)
 	server, fake := newAIMediaGenerationTestServer(t)
 	requestID := "gen-video-duration-idempotent-0001"
 	body := map[string]any{
@@ -405,6 +408,7 @@ func TestAIMediaGenerationBatchQueuesAndPersistsEveryRealArtifact(t *testing.T) 
 }
 
 func TestAIMediaGenerationPersistsOnlyRealVideoArtifact(t *testing.T) {
+	requireVideoProbe(t)
 	server, fake := newAIMediaGenerationTestServer(t)
 	recorder := callAIImageAPI(t, server, http.MethodPost, "/api/ai-image/generations", map[string]string{"kind": "video", "prompt": "synthetic motion prompt"})
 	if recorder.Code != http.StatusAccepted {
@@ -602,6 +606,7 @@ func TestAIMediaImageToVideoRejectsClientSuppliedProviderURLBeforeJobOrNetwork(t
 }
 
 func TestAIMediaImageToVideoDerivesProviderFrameInMemoryAndPersistsRealVideo(t *testing.T) {
+	requireVideoProbe(t)
 	server, fake := newAIMediaGenerationTestServer(t)
 	referencePath := filepath.Join(t.TempDir(), "first-frame.png")
 	writeAIImageFixture(t, referencePath)
@@ -696,6 +701,7 @@ func TestAIMediaImageToVideoRestartBeforeRemoteTaskFailsWithoutRepeatingProvider
 }
 
 func TestAIMediaVideoStatusRetriesTransientErrorsAndRecovers(t *testing.T) {
+	requireVideoProbe(t)
 	server, fake := newAIMediaGenerationTestServer(t)
 	fake.statusErrors = []error{
 		&agnes.Error{Code: agnes.CodeRateLimited, HTTPStatus: http.StatusTooManyRequests, Retryable: true},
@@ -719,6 +725,7 @@ func TestAIMediaVideoStatusRetriesTransientErrorsAndRecovers(t *testing.T) {
 }
 
 func TestAIMediaVideoDownloadRetriesInSameWorkerWithoutCreatingAnotherVideo(t *testing.T) {
+	requireVideoProbe(t)
 	server, fake := newAIMediaGenerationTestServer(t)
 	fake.downloadErrors = []error{
 		&agnes.Error{Code: agnes.CodeProviderUnavailable, Retryable: true},
@@ -768,6 +775,7 @@ func TestAIMediaVideoLocalImportFailureDoesNotCreateAnotherProviderVideo(t *test
 }
 
 func TestAIMediaVideoStatusKeepsRetryingTransientErrorsUntilRecovery(t *testing.T) {
+	requireVideoProbe(t)
 	server, fake := newAIMediaGenerationTestServer(t)
 	for range maxAIMediaRetryableStatusErrors + 2 {
 		fake.statusErrors = append(fake.statusErrors, &agnes.Error{Code: agnes.CodeRequestFailed, Retryable: true})
@@ -803,6 +811,7 @@ func TestAIMediaVideoStatusKeepsRetryingTransientErrorsUntilRecovery(t *testing.
 }
 
 func TestAIMediaVideoKeepsPollingLongTaskButOfficialFailureIsTerminal(t *testing.T) {
+	requireVideoProbe(t)
 	server, fake := newAIMediaGenerationTestServer(t)
 	for range 60 {
 		fake.statusTasks = append(fake.statusTasks, agnes.VideoTask{
@@ -860,6 +869,7 @@ func TestGenerationReferenceBytesMustMatchFrozenSnapshot(t *testing.T) {
 }
 
 func TestAIMediaRegistryJSONReferencesAreStrictlyDecoded(t *testing.T) {
+	requireVideoProbe(t)
 	server, fake := newAIMediaGenerationTestServer(t)
 	referencePath := filepath.Join(t.TempDir(), "reference.png")
 	writeAlternateAIImageFixture(t, referencePath)

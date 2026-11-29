@@ -352,27 +352,27 @@ func seedQuotes(ctx context.Context, sqlDB *sql.DB) error {
 			ProductID: "gy_p_015", ProductCode: "GYS-126 (HOWO2)", ProductName: "中国重汽 HOWO2 刹车片 (GYS-126)",
 			Dimensions: "204.0 × 220.0 × 15 mm (14孔, 铆钉 10*18)", FormulaCode: "GY-CF-400",
 			UnitPriceUSD: "$5.10 - $5.85 / 片", UnitPriceCNY: "¥37 - ¥42 / 片", MOQ: "300 片",
-			SwapAdvice: "HOWO1 为 8 孔，HOWO2 为 14 孔，宽度同为 220mm，已锁定 14 孔重载规格。",
+			SwapAdvice:    "HOWO1 为 8 孔，HOWO2 为 14 孔，宽度同为 220mm，已锁定 14 孔重载规格。",
 			BilingualText: "【浙江冠英 Kooying 闪电报价单】GYS-126 (HOWO2) 204×220×15mm 14孔 · 配方 GY-CF-400 (400℃ 磨损 0.040mm) · FOB $5.10-$5.85/片",
-			CreatedAt: now.Add(-40 * time.Minute).Format(time.RFC3339),
+			CreatedAt:     now.Add(-40 * time.Minute).Format(time.RFC3339),
 		},
 		{
 			ID: "qt_demo_02", LeadID: "lead_cl_parts_02", CustomerQuery: "BPW 19032 180mm 10 holes",
 			ProductID: "gy_p_002", ProductCode: "GYS-007 (WVA 19032 / BFMC BC/36/1)", ProductName: "BPW 车桥鼓式刹车片 19032",
 			Dimensions: "220.0 × 180.0 × 17.5/10.5 mm (10孔, 铆钉 8*15)", FormulaCode: "GY-NAO-38",
 			UnitPriceUSD: "$4.60 - $5.30 / 片", UnitPriceCNY: "¥33 - ¥38 / 片", MOQ: "200 片",
-			SwapAdvice: "BPW 常见 180mm (19032) 与 200mm (19094) 两种宽度，已按 180mm 核对确认。",
+			SwapAdvice:    "BPW 常见 180mm (19032) 与 200mm (19094) 两种宽度，已按 180mm 核对确认。",
 			BilingualText: "【浙江冠英 Kooying 闪电报价单】GYS-007 (WVA 19032) 220×180×17.5/10.5mm 10孔 · E-Mark GY-NAO-38 · FOB $4.60-$5.30/片",
-			CreatedAt: now.Add(-90 * time.Minute).Format(time.RFC3339),
+			CreatedAt:     now.Add(-90 * time.Minute).Format(time.RFC3339),
 		},
 		{
 			ID: "qt_demo_03", LeadID: "lead_ru_mining_04", CustomerQuery: "Hande 35T 240x220 20 holes",
 			ProductID: "gy_p_034", ProductCode: "GL-HD35T-F (汉德桥35T前)", ProductName: "汉德桥 35T 前轮刹车片",
 			Dimensions: "240.0 × 220.0 × 18.5 mm (20孔, 铆钉 8)", FormulaCode: "GY-CF-400",
 			UnitPriceUSD: "$6.80 - $7.80 / 片", UnitPriceCNY: "¥48 - ¥56 / 片", MOQ: "100 片",
-			SwapAdvice: "20 孔超宽矿用片！前桥宽 220mm，后桥宽 240mm，两者外弧均为 240mm。",
+			SwapAdvice:    "20 孔超宽矿用片！前桥宽 220mm，后桥宽 240mm，两者外弧均为 240mm。",
 			BilingualText: "【浙江冠英 GOOLE 闪电报价单】汉德35T前 (240×220×18.5mm 20孔) · 配方 GY-CF-400 · FOB $6.80-$7.80/片",
-			CreatedAt: now.Add(-3 * time.Hour).Format(time.RFC3339),
+			CreatedAt:     now.Add(-3 * time.Hour).Format(time.RFC3339),
 		},
 	}
 	for _, q := range quotes {
@@ -659,11 +659,11 @@ func seedKnowledgeBase(ctx context.Context, database *db.DB, dataDir string) err
 `,
 		},
 		{
-			name: "03_Kooying外贸商用车刹车片选型总表.md",
+			name:    "03_Kooying外贸商用车刹车片选型总表.md",
 			content: buildCatalogMarkdown("外贸 Kooying Catalog 主力选型对照", "kooying"),
 		},
 		{
-			name: "04_冠隆内贸车桥与重型盘式刹车片选型手册.md",
+			name:    "04_冠隆内贸车桥与重型盘式刹车片选型手册.md",
 			content: buildCatalogMarkdown("冠隆内贸车桥与 WVA 29xxx 盘式刹车片手册", "guanlong"),
 		},
 		{
@@ -1173,10 +1173,10 @@ func CreateSEOPage(ctx context.Context, sqlDB *sql.DB, req CreateSEOPageRequest)
 	sub := "Manufactured by Zhejiang Kooying Auto Parts (Huzhou, 43,000㎡, 15M sets/yr). Krauss 400℃ wear only 0.040mm. Instant fitment check by Vehicle, Axle or Dimensions."
 
 	schemaObj := map[string]any{
-		"@context": "https://schema.org/",
-		"@type":    "Product",
-		"name":     series,
-		"brand":    map[string]string{"@type": "Brand", "name": "Kooying / GOOLE"},
+		"@context":    "https://schema.org/",
+		"@type":       "Product",
+		"name":        series,
+		"brand":       map[string]string{"@type": "Brand", "name": "Kooying / GOOLE"},
 		"description": sub,
 		"offers": map[string]string{
 			"@type":         "AggregateOffer",
@@ -1231,18 +1231,18 @@ type SiteMaintenanceLog struct {
 }
 
 type SitePageHealth struct {
-	ID          string `json:"id"`
-	Kind        string `json:"kind"` // page | seo | infra | doc
-	Label       string `json:"label"`
-	RelPath     string `json:"rel_path"`
-	PreviewURL  string `json:"preview_url"`
-	Title       string `json:"title"`
-	H1Count     int    `json:"h1_count"`
-	HasCanon    bool   `json:"has_canonical"`
-	HasJSONLD   bool   `json:"has_jsonld"`
-	SizeBytes   int64  `json:"size_bytes"`
-	UpdatedAt   string `json:"updated_at"`
-	Status      string `json:"status"`
+	ID         string `json:"id"`
+	Kind       string `json:"kind"` // page | seo | infra | doc
+	Label      string `json:"label"`
+	RelPath    string `json:"rel_path"`
+	PreviewURL string `json:"preview_url"`
+	Title      string `json:"title"`
+	H1Count    int    `json:"h1_count"`
+	HasCanon   bool   `json:"has_canonical"`
+	HasJSONLD  bool   `json:"has_jsonld"`
+	SizeBytes  int64  `json:"size_bytes"`
+	UpdatedAt  string `json:"updated_at"`
+	Status     string `json:"status"`
 }
 
 type SiteMaintenanceOverview struct {
@@ -1256,11 +1256,14 @@ type SiteMaintenanceOverview struct {
 }
 
 // ResolveBrandSiteDir locates the static KOOYING brand website folder (`web/`).
+// Set ALPHA_NEXUS_BRAND_SITE_DIR when the site lives outside the repository.
 func ResolveBrandSiteDir() string {
 	candidates := []string{
 		filepath.Join(".", "web"),
 		filepath.Join("..", "web"),
-		"/Users/albert/Documents/project/apps/bisai-hackathons/intercity-hack-huzhou/web",
+	}
+	if dir := strings.TrimSpace(os.Getenv("ALPHA_NEXUS_BRAND_SITE_DIR")); dir != "" {
+		candidates = append([]string{dir}, candidates...)
 	}
 	if exe, err := os.Executable(); err == nil {
 		candidates = append([]string{filepath.Join(filepath.Dir(exe), "web")}, candidates...)
@@ -1273,7 +1276,7 @@ func ResolveBrandSiteDir() string {
 			return cand
 		}
 	}
-	return "/Users/albert/Documents/project/apps/bisai-hackathons/intercity-hack-huzhou/web"
+	return filepath.Join(".", "web")
 }
 
 func seedSiteMaintenanceLogs(ctx context.Context, sqlDB *sql.DB) error {
@@ -1614,35 +1617,35 @@ type KooyingSitemapTypo struct {
 }
 
 type KooyingSiteAuditOverview struct {
-	TargetDomain        string               `json:"target_domain"`
-	OverallScore        int                  `json:"overall_score"`
-	ProjectedScore      int                  `json:"projected_score"`
-	SitemapURLCount     int                  `json:"sitemap_url_count"`
-	CriticalCount       int                  `json:"critical_count"`
-	WarningCount        int                  `json:"warning_count"`
-	PassedCount         int                  `json:"passed_count"`
-	LiveProbeError      string               `json:"live_probe_error,omitempty"`
-	Pages               []KooyingPageAudit   `json:"pages"`
-	SitemapTypos        []KooyingSitemapTypo `json:"sitemap_typos"`
-	RobotsTxtCurrent    string               `json:"robots_txt_current"`
-	RobotsTxtOptimized  string               `json:"robots_txt_optimized"`
-	LlmsTxtCurrentSample string              `json:"llms_txt_current_sample"`
-	LlmsTxtOptimized    string               `json:"llms_txt_optimized"`
-	CheckedAt           string               `json:"checked_at"`
+	TargetDomain         string               `json:"target_domain"`
+	OverallScore         int                  `json:"overall_score"`
+	ProjectedScore       int                  `json:"projected_score"`
+	SitemapURLCount      int                  `json:"sitemap_url_count"`
+	CriticalCount        int                  `json:"critical_count"`
+	WarningCount         int                  `json:"warning_count"`
+	PassedCount          int                  `json:"passed_count"`
+	LiveProbeError       string               `json:"live_probe_error,omitempty"`
+	Pages                []KooyingPageAudit   `json:"pages"`
+	SitemapTypos         []KooyingSitemapTypo `json:"sitemap_typos"`
+	RobotsTxtCurrent     string               `json:"robots_txt_current"`
+	RobotsTxtOptimized   string               `json:"robots_txt_optimized"`
+	LlmsTxtCurrentSample string               `json:"llms_txt_current_sample"`
+	LlmsTxtOptimized     string               `json:"llms_txt_optimized"`
+	CheckedAt            string               `json:"checked_at"`
 }
 
 var (
-	reAuditMetaDesc1  = regexp.MustCompile(`(?is)<meta\b[^>]*name=["']description["'][^>]*content=["'](.*?)["'][^>]*>`)
-	reAuditMetaDesc2  = regexp.MustCompile(`(?is)<meta\b[^>]*content=["'](.*?)["'][^>]*name=["']description["'][^>]*>`)
-	reAuditMetaKW1    = regexp.MustCompile(`(?is)<meta\b[^>]*name=["']keywords["'][^>]*content=["'](.*?)["'][^>]*>`)
-	reAuditMetaKW2    = regexp.MustCompile(`(?is)<meta\b[^>]*content=["'](.*?)["'][^>]*name=["']keywords["'][^>]*>`)
-	reAuditH1Block    = regexp.MustCompile(`(?is)<h1\b[^>]*>(.*?)</h1>`)
-	reAuditH2Block    = regexp.MustCompile(`(?is)<h2\b[^>]*>(.*?)</h2>`)
-	reAuditCanonHref  = regexp.MustCompile(`(?is)<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']`)
-	reAuditImgTag     = regexp.MustCompile(`(?is)<img\b[^>]*>`)
-	reAuditImgAlt     = regexp.MustCompile(`(?is)\balt\s*=\s*["']([^"']*)["']`)
-	reAuditJSONLDTag  = regexp.MustCompile(`(?is)<script\b[^>]*type=["']application/ld\+json["'][^>]*>(.*?)</script>`)
-	reAuditStripTags  = regexp.MustCompile(`(?is)<[^>]+>`)
+	reAuditMetaDesc1 = regexp.MustCompile(`(?is)<meta\b[^>]*name=["']description["'][^>]*content=["'](.*?)["'][^>]*>`)
+	reAuditMetaDesc2 = regexp.MustCompile(`(?is)<meta\b[^>]*content=["'](.*?)["'][^>]*name=["']description["'][^>]*>`)
+	reAuditMetaKW1   = regexp.MustCompile(`(?is)<meta\b[^>]*name=["']keywords["'][^>]*content=["'](.*?)["'][^>]*>`)
+	reAuditMetaKW2   = regexp.MustCompile(`(?is)<meta\b[^>]*content=["'](.*?)["'][^>]*name=["']keywords["'][^>]*>`)
+	reAuditH1Block   = regexp.MustCompile(`(?is)<h1\b[^>]*>(.*?)</h1>`)
+	reAuditH2Block   = regexp.MustCompile(`(?is)<h2\b[^>]*>(.*?)</h2>`)
+	reAuditCanonHref = regexp.MustCompile(`(?is)<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']`)
+	reAuditImgTag    = regexp.MustCompile(`(?is)<img\b[^>]*>`)
+	reAuditImgAlt    = regexp.MustCompile(`(?is)\balt\s*=\s*["']([^"']*)["']`)
+	reAuditJSONLDTag = regexp.MustCompile(`(?is)<script\b[^>]*type=["']application/ld\+json["'][^>]*>(.*?)</script>`)
+	reAuditStripTags = regexp.MustCompile(`(?is)<[^>]+>`)
 )
 
 func cleanHTMLText(s string) string {
@@ -1673,8 +1676,8 @@ func baselineKooyingPages(checkedAt string) []KooyingPageAudit {
     "contactPoint": [
       {
         "@type": "ContactPoint",
-        "telephone": "+8615957118669",
-        "email": "Jenny Ji: 2217726858@qq.com",
+        "telephone": "[已脱敏]",
+        "email": "Jenny Ji: [已脱敏]",
         "contactType": "customer service"
       }
     ]
@@ -1725,7 +1728,7 @@ func baselineKooyingPages(checkedAt string) []KooyingPageAudit {
         "@type": "ContactPoint",
         "contactType": "sales",
         "name": "Jenny Ji (Export Director)",
-        "telephone": "+86-159-5711-8669",
+        "telephone": "[已脱敏]",
         "email": "sales@kooying.com"
       }
     ]
@@ -1865,7 +1868,7 @@ func baselineKooyingPages(checkedAt string) []KooyingPageAudit {
 					Severity:         "critical",
 					Category:         "schema",
 					Title:            "Organization 邮箱格式非法 & SearchAction 键名大小写错误",
-					CurrentValue:     `"email":"Jenny Ji: 2217726858@qq.com" 与 "query-Input"`,
+					CurrentValue:     `"email":"Jenny Ji: [已脱敏]" 与 "query-Input"`,
 					RecommendedValue: `"email":"sales@kooying.com" 与 "query-input":"required name=search_string"（补全 Manufacturer 认证字段）`,
 					Impact:           "Google Rich Results 检测判定 contactPoint email 格式报错且站内搜索微件无法激活。",
 				},
@@ -2855,7 +2858,7 @@ ZHEJIANG KOOYING AUTOPARTS CO.,LTD.
 - [Company & 43,000m2 Production Base](https://www.kooying.com/about/company-profile.html): In-house automated thermal pressing & testing
 
 ## Direct Export Contact
-- Phone / WhatsApp: +86-159-5711-8669 | Email: sales@kooying.com`
+- Phone / WhatsApp: [已脱敏] | Email: sales@kooying.com`
 
 	return &KooyingSiteAuditOverview{
 		TargetDomain:         "https://www.kooying.com",

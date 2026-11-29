@@ -8,6 +8,7 @@ images from official PDFs, and build unified JSON/JS product catalog indexes for
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
 import zipfile
@@ -20,8 +21,8 @@ ROOT = Path(__file__).resolve().parent.parent
 PROJECT_ROOT = ROOT.parent
 MATERIALS_DIR = PROJECT_ROOT / "hackathon" / "materials"
 
-DRUM_ZIP = Path("/Users/albert/Downloads/鼓式刹车片照片.zip")
-DISC_ZIP = Path("/Users/albert/Downloads/盘式刹车片照片.zip")
+DRUM_ZIP = Path(os.environ.get("DRUM_ZIP", ROOT / "assets" / "source" / "鼓式刹车片照片.zip"))
+DISC_ZIP = Path(os.environ.get("DISC_ZIP", ROOT / "assets" / "source" / "盘式刹车片照片.zip"))
 
 DRUM_OUT = ROOT / "assets" / "products" / "drum"
 DISC_OUT = ROOT / "assets" / "products" / "disc"

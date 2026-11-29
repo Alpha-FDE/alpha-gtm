@@ -69,14 +69,14 @@ https://github.com/Alphaxiaoteng/alpha-gtm
 |---|---|---|---|
 | 在线演示地址 | HTTP 链接 | — | ✅ 已上线：`https://alphagtm.pages.dev`（10 页下拉版，2026-11-22 实测 200） |
 | 封面图 | JPG/PNG/WebP，≤8MB，卡片 16:9 | `show/assets/alphaGTM-cover.png` | ✅ 已导出：1600×900（16:9），236,691 字节，小于 8MB。**未上传** |
-| 演示视频 | MP4/MOV/WebM，≤1GB；文件或可直接播放的链接，二选一 | `show/video/alphaGTM-huzhou-demo.mp4` | ⬜ 已暂停，未生成。用户 2026-11-22 明确先别做 |
+| 演示视频 | MP4/MOV/WebM，≤1GB；文件或可直接播放的链接，二选一 | `ui-web/public/guanying-videos/alphaGTM-huzhou-demo.mp4` | ⬜ 已暂停，未生成。用户 2026-11-22 明确先别做 |
 | 附件 1（路演 PDF） | PDF/PPT/PPTX/ZIP，单个 ≤20MB，最多 3 个 | `show/deck/alphaGTM-huzhou-v2.pdf` | ✅ 已导出：10 页 16:9，1.7MB，小于 20MB。**未上传** |
 | 附件 2（易拉宝） | 同上 | `show/poster/alphaGTM-poster.pdf` | ✅ 已导出：1 页，2,042,100 字节（2.0MB），可交。**未上传** |
 | 附件 3 | 同上 | — | ⬜ 空位，留给人气说明或一页纸 |
 
 演示视频官方没说时长上限，只限格式与 1GB。
 
-`show/video/` 里现有 5 条 mp4，是冠英的 TikTok／抖音原片（`show/video/manifest.json` 标了「原片」）。这批是素材，不是演示成片。演示视频已按用户要求暂停，不占提交槽位。
+`ui-web/public/guanying-videos/` 里现有 5 条 mp4，是冠英的 TikTok／抖音原片（`ui-web/public/guanying-videos/manifest.json` 标了「原片」）。这批是素材，不是演示成片。演示视频已按用户要求暂停，不占提交槽位。
 
 ## 3. 提交前清单
 
@@ -124,7 +124,7 @@ https://github.com/Alphaxiaoteng/alpha-gtm
 | 旧附件写 `alphaGTM-huzhou-v1.pdf`（8 页，703KB） | 现用 `alphaGTM-huzhou-v2.pdf`（9 页，1.2MB） | 2026-11-22 实测 |
 | 封面图「未做」 | 已导出 `show/assets/alphaGTM-cover.png`（1600×900） | 2026-11-22 实测 |
 | 易拉宝「2 页」 | 已修复为 1 页，2.0MB，可交 | 2026-11-22 实测 |
-| `show/README.md` 写 `video/`「待录」 | 目录有 5 条冠英原片，演示视频已暂停、未生成 | `show/video/manifest.json` |
+| `show/README.md` 写 `video/`「待录」 | 目录有 5 条冠英原片，演示视频已暂停、未生成 | `ui-web/public/guanying-videos/manifest.json` |
 | 「只剩约 24 小时」 | 截止 2026-11-22 12:00 | 官方指南第三节 |
 | 简介里可写「2 小时变 5 分钟」 | 目标值，未实测，不写进对外文案 | `show/copy/deck-script.md` 上台核对第 4 条 |
 

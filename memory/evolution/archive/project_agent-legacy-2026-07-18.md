@@ -65,7 +65,7 @@ runtime.json ← Supervisor heartbeat
 
 - 完整报告：docs/agentpush/TURBOPUSH_DEEP_DIVE.md
 - ADR：`memory/evolution/adr/0008-turbopush-capability-integration.md`、`0009-supervised-go-sidecar-observability.md`（控制面和内容中心已实现；平台 Native 与真实账号验收未完成）
-- `/Users/albert/.turbopush` 是实时运行根；`.TurboPush` 为同 inode。`.tp` 只是外部加密导出包。
+- `~/.turbopush` 是实时运行根；`.TurboPush` 为同 inode。`.tp` 只是外部加密导出包。
 - 运行根含 data.db、2756 行/18 平台 Selector Catalog、3 个 Chromium Profile、主/KB Go Sidecar、发现文件和四层分散日志。
 - data.db 有 2 个账号而 Profile 有 3 个；不得按数字目录猜映射。源 Cookie/salt/nonce 与设备身份字段不得迁移。
 - Turbo 拓扑：Tauri 监管主 Go v2.3.6 + KB Go v2.3.0；Alpha 排除 KB，保留单 Go Sidecar。

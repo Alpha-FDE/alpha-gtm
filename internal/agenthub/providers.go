@@ -1137,6 +1137,11 @@ func codexLoginStatus(ctx context.Context, binary string) error {
 	command := exec.CommandContext(loginCtx, binary, "login", "status")
 	command.Stdout = io.Discard
 	command.Stderr = io.Discard
+	// Descendants (for example a wrapper script's `sleep`) can outlive the
+	// killed child while still holding its stdout/stderr pipes. WaitDelay
+	// closes those pipes so the probe honours the timeout instead of blocking
+	// until the grandchild exits.
+	command.WaitDelay = 100 * time.Millisecond
 	return command.Run()
 }
 

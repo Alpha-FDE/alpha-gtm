@@ -23,8 +23,8 @@ gtm  CNAME  <你的pages项目>.pages.dev
 若不想多建项目，把文件复制到主站输出目录：
 
 ```bash
-mkdir -p /Users/albert/Documents/project/Web/gtm
-cp index.html /Users/albert/Documents/project/Web/gtm/index.html
+mkdir -p ../Web/gtm
+cp index.html ../Web/gtm/index.html
 ```
 
 然后在 `Web/_redirects` 顶部加一条（该域名需在 Pages 里绑定为自定义域，或走主域 `/gtm`）：

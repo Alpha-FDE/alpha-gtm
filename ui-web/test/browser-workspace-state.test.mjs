@@ -27,6 +27,13 @@ function render(responses) {
       if (name === '../store') return { useUIStore: (select) => select({ productMode: 'media', toast: { show() {} } }) };
       if (name === '../accountBindings') return { duplicateAccountBindingIDs };
       if (name === '../workspaceMode') return { platformCodesForMode };
+      if (name === '../lib/demoData') return {
+        DEMO_BADGE: '',
+        DEMO_IDENTITIES: [],
+        demoAccountsFor: () => [],
+        shouldFillGTMDemo: () => false,
+        isDemoModeEnabled: () => false,
+      };
       if (name.startsWith('./')) return { [name.slice(2)]: () => null };
       return require(name);
     },

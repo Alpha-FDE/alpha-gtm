@@ -40,7 +40,7 @@
 ## 01 · 00:00–00:04 · 冠英
 
 **画面来源/排版**
-复用 `deck-src.html` 第 1 页封面版式（`.cover` 居中三层叠加）。背景在封面上垫一条极暗底片：`show/video/sophia-tk-workshop-showcase-27s.mp4` 第 0.5 秒静帧，不透明度 12%，高斯模糊 24px，压到只剩轮廓。左上角放 `show/logo/02-lockup-dark-solid.svg`（高 26px）。
+复用 `deck-src.html` 第 1 页封面版式（`.cover` 居中三层叠加）。背景在封面上垫一条极暗底片：`ui-web/public/guanying-videos/sophia-tk-workshop-showcase-27s.mp4` 第 0.5 秒静帧，不透明度 12%，高斯模糊 24px，压到只剩轮廓。左上角放 `show/logo/02-lockup-dark-solid.svg`（高 26px）。
 
 **屏幕文字**
 - 顶部 mono 红字：`INTERCITY HACK 湖州 · AI+GTM 赛道`
@@ -73,7 +73,7 @@
 ## 03 · 00:11–00:18 · 型号对不上
 
 **画面来源/排版**
-两栏，取 `deck-src.html` p3 的 `.duo` 样式（1px 边线、左栏文字）。右栏换成产线静帧：`show/video/sophia-tk-brake-lining-manufacture-32s.mp4` 第 6 秒静帧，裁成 3:4 竖幅（576×768 原分辨率足够），压暗到 70%，不叠任何标签文字。左栏放三条短句，行距 1.9。
+两栏，取 `deck-src.html` p3 的 `.duo` 样式（1px 边线、左栏文字）。右栏换成产线静帧：`ui-web/public/guanying-videos/sophia-tk-brake-lining-manufacture-32s.mp4` 第 6 秒静帧，裁成 3:4 竖幅（576×768 原分辨率足够），压暗到 70%，不叠任何标签文字。左栏放三条短句，行距 1.9。
 
 **屏幕文字**
 - mono 红字 eyebrow：`选型是黑的`
@@ -156,7 +156,7 @@ BOT 这层认车型关键词，查型号；回不了的，转成选型单。
 1. 价格区改为 `¥3`（mono 大字、亮红 `#D41432`，比原稿绿色更贴本片色板），后缀小字 `/ 30 条`。
 2. 右栏从上到下叠三件真素材：
    - 顶部一条 `show/alphagtm/assets/sm-compare.png`（1152×512，自带 SRC|LOCAL 对照）
-   - 下面两张 3:4 竖屏卡：左 `show/video/sophia-tk-workshop-showcase-27s.mp4` 第 2 秒静帧，标注 `原片 · 中文`；右 `show/alphagtm/assets/sophia-workshop-id-local-clean-web.mp4`（432×576，静音循环播放 3 秒）标注 `成片 · 印尼语`
+   - 下面两张 3:4 竖屏卡：左 `ui-web/public/guanying-videos/sophia-tk-workshop-showcase-27s.mp4` 第 2 秒静帧，标注 `原片 · 中文`；右 `show/alphagtm/assets/sophia-workshop-id-local-clean-web.mp4`（432×576，静音循环播放 3 秒）标注 `成片 · 印尼语`
    - 法语成片 `sophia-workshop-fr-local-clean-web.mp4` 只在这 11 秒的第 9–11 秒接替印尼语卡位，不另开卡
 3. 底部 chip 保留 `30 条 = ¥3`、`老板音色`、`576×768 竖屏`。
 
@@ -233,8 +233,8 @@ BOT 这层认车型关键词，查型号；回不了的，转成选型单。
 | `show/alphagtm/deck-src.html` | 版式与色板母版 | 01 04 07 08 10 | — |
 | `show/alphagtm/shots/product-bot.png` | BOT 界面 | 05 | **界面示意** |
 | `show/alphagtm/shots/product-workbench.png` | 销售工作台 | 06 | **界面示意** |
-| `show/video/sophia-tk-workshop-showcase-27s.mp4` | 封面暗底、08 原片卡 | 01 08 | 原片 |
-| `show/video/sophia-tk-brake-lining-manufacture-32s.mp4` | 03 产线静帧 | 03 | 静帧 |
+| `ui-web/public/guanying-videos/sophia-tk-workshop-showcase-27s.mp4` | 封面暗底、08 原片卡 | 01 08 | 原片 |
+| `ui-web/public/guanying-videos/sophia-tk-brake-lining-manufacture-32s.mp4` | 03 产线静帧 | 03 | 静帧 |
 | `show/alphagtm/assets/sophia-workshop-id-local-clean-web.mp4` | 印尼语成片 | 08 | 真实成片 |
 | `show/alphagtm/assets/sophia-workshop-fr-local-clean-web.mp4` | 法语成片 | 08 | 真实成片 |
 | `show/alphagtm/assets/sm-compare.png` | SRC\|LOCAL 对照 | 08 | — |

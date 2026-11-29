@@ -110,9 +110,9 @@ test('左侧团队列表照旧常显：开发、新媒体部门与全部 Bot 都
   assert.match(source, /const rosterBots = bots\.filter\(\(bot\) => !isBuiltinAlphaAgent\(bot\)\);/);
   assert.match(source, /const visibleBots = normalizedQuery\s*\n?\s*\? rosterBots\.filter/);
   assert.match(source, /const listBots = visibleBots;/);
-  assert.match(source, /buildBotSections\(unpinnedBots\)/);
+  assert.match(source, /buildBotSections\(visibleBots\)/);
   const scroll = source.slice(
-    source.indexOf('min-h-0 flex-1 space-y-0.5 overflow-y-auto'),
+    source.indexOf('min-h-0 flex-1 space-y-1.5 overflow-y-auto'),
     source.indexOf('{blockedReason ? ('),
   );
   assert.ok(scroll.length > 0, '侧栏滚动区缺失');
@@ -517,7 +517,7 @@ test('常驻团队列表保留像素头像、皇冠、置顶与免打扰', async
   assert.match(source, /data-testid=\{`bot-rail-pin-\$\{bot\.id\}`\}/);
   assert.match(source, /data-testid=\{bot\.muted \? `bot-rail-muted-\$\{bot\.id\}` : `bot-rail-unmuted-\$\{bot\.id\}`\}/);
   assert.match(source, /data-testid=\{`bot-rail-unread-\$\{bot\.id\}`\}/);
-  assert.match(source, /<BotAvatar bot=\{bot\} size=\{compact \? 'sm' : 'md'\} \/>/);
+  assert.match(source, /<BotAvatar bot=\{bot\} size="sm" \/>/);
 });
 
 test('打开 Bot 会清掉整行未读，而不是只清当前那条会话', async () => {

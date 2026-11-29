@@ -12,12 +12,14 @@ test('Studio is a Media-only workspace with creation, assets, and editorial sche
   const workspace = await read('../src/components/StudioWorkspaceView.tsx');
 
   assert.match(layout, /id: 'studio'/);
-  assert.match(layout, /label: 'Studio'/);
-  assert.match(layout, /workspace\.id !== 'shop' && workspace\.id !== 'monitor'/);
+  assert.match(layout, /label: 'SEO 独立站'/);
   assert.match(store, /'studio'/);
   assert.match(mode, /SHOP_TABS = new Set\([^)]*'shop'[^)]*\)/);
   assert.doesNotMatch(mode, /SHOP_TABS[^\n]*'studio'/);
   assert.match(app, /case 'studio':\s*return <StudioWorkspaceView/);
+  // Studio 页面由 Guanying SEO 视图实现，保留原 StudioWorkspaceView 的
+  // 排期交接能力。
+  assert.match(app, /GuanyingSeoBuilderView/);
   assert.match(workspace, /CreationWorkbenchView/);
   assert.match(workspace, /StudioView/);
   assert.match(workspace, /排期交接/);

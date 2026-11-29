@@ -1,23 +1,28 @@
-# OS
+# OS / editor
 .DS_Store
 Thumbs.db
+.idea/
+.vscode/
+*.swp
 
-# Binaries / local builds
+# Binaries and local build output
 /alpha-nexus
+/alpha-nexus-egolite
 /unibuy-aimedia
 *.exe
 *.test
 *.out
-
-# Build / release artifacts
-# NOTE: /dist/ and /cmd/wails-app/dist/ are NOT ignored: main.go and
-# cmd/wails-app/main.go both use `go:embed all:dist`, so a clean clone must
-# contain them or `go build ./...` fails with "pattern all:dist: no matching
-# files found".
-/release/
-/.alpha-nexus-egolite-run/
-/.e2e-data/
+/bin/
 /build/bin/
+/release/
+*.dmg
+*.msi
+
+# Embedded frontend builds
+# /dist/ and /cmd/wails-app/dist/ stay tracked: main.go and
+# cmd/wails-app/main.go use go:embed all:dist, so a clean clone needs
+# them or `go build ./...` fails. Only the React build tree is ignored.
+ui-web/dist/
 
 # Node
 node_modules/
@@ -26,85 +31,34 @@ yarn-error.log*
 pnpm-debug.log*
 package.json.md5
 
-# Frontend intermediate (keep internal/ui/dist for go:embed if present)
-ui-web/dist/
+# Test output
 e2e/playwright-report/
 e2e/test-results/
 e2e/blob-report/
 
-# IDE / env
-.idea/
-.vscode/
-*.swp
-.env
-.env.*
-!.env.example
-
-# Runtime / local data (never commit profiles or cookies)
+# Local runtime data (never commit profiles, cookies or databases)
 .alpha-nexus/
 .alpha-nexus-run/
+.alpha-nexus-egolite-run/
 .e2e-data/
 *.db
 *.db-journal
 runtime.json
 config.local.json
-!.!*/
-**/.[!]*
-
-# Temp / junk
-**/.[!.]*hero.png
-**/.\!*
-
 .venv/
-*.dmg
-*.msi
 
-# Oversized files (>45MB)
-/.alpha-nexus-egolite-run/Alpha-Nexus EgoLite Dev.app/Contents/Frameworks/Electron Framework.framework/Electron Framework
-/.alpha-nexus-egolite-run/Alpha-Nexus EgoLite Dev.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework
-
-# AI Skills & Local Agents
-.agents/
-.agents
-
-# Exclude AI Skills
-skills/
-
-# Security Guardrails
+# Secrets
+.env
+.env.*
+!.env.example
 .env.local
 *.pem
 *.key
 
-# Oversized files (>45MB)
-/.alpha-nexus-egolite-run/Alpha-Nexus EgoLite Dev.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework
+# AI skills and local agents
+.agents/
+.agents
+skills/
 
-# Oversized files (>45MB)
-/.alpha-nexus-egolite-run/Alpha-Nexus EgoLite Dev.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework
-
-# Oversized files (>45MB)
-/.alpha-nexus-egolite-run/Alpha-Nexus EgoLite Dev.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework
-
-# Oversized files (>45MB)
-/.alpha-nexus-egolite-run/Alpha-Nexus EgoLite Dev.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework
-
-# Oversized files (>45MB)
-/.alpha-nexus-egolite-run/Alpha-Nexus EgoLite Dev.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework
-
-# Oversized files (>45MB)
-/.alpha-nexus-egolite-run/Alpha-Nexus EgoLite Dev.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework
-
-# Oversized files (>45MB)
-/.alpha-nexus-egolite-run/Alpha-Nexus EgoLite Dev.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework
-
-# Oversized files (>45MB)
-/.alpha-nexus-egolite-run/Alpha-Nexus EgoLite Dev.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework
-
-# Oversized files (>45MB)
-/.alpha-nexus-egolite-run/Alpha-Nexus EgoLite Dev.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework
-
-# Local build artifacts (compiled Go binaries, ~34MB each)
-/alpha-nexus-egolite
-/bin/
-
-# Hackathon large PDF materials (kept locally, excluded from git)
+# Local-only hackathon material
 hackathon/materials/*.pdf

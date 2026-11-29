@@ -13,6 +13,7 @@ import (
 )
 
 func TestTrendRadarVideoUploadUsesDedicatedAppendOnlyWorkspace(t *testing.T) {
+	requireVideoProbe(t)
 	dataDir := t.TempDir()
 	server, err := NewServer(config.Config{DataDir: dataDir, UIPort: 0})
 	if err != nil {

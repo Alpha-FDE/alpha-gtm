@@ -125,8 +125,10 @@ test('search terms can be edited and persisted without automatic network calls',
   assert.doesNotMatch(dashboard, /label:\s*'提示词'/);
 });
 
-test('radar content separates keyword video and creator folder views', () => {
-  assert.match(dashboard, /type RadarContentView = 'keywords' \| 'videos' \| 'creators'/);
+test('radar content separates keyword video and creator folder views', async () => {
+  const store = await readFile(new URL('../src/store.ts', import.meta.url), 'utf8');
+  // 视图类型与深链在 store 中定义；看板把三个入口合并成统一热榜。
+  assert.match(store, /type RadarContentView = 'keywords' \| 'videos' \| 'creators'/);
   for (const view of ['关键词搜索', '视频搜索', '博主监控']) {
     assert.match(dashboard, new RegExp(view));
   }
@@ -269,12 +271,13 @@ test('summary client normalizes nullable latest_posts so cards never crash', () 
 });
 
 test('trend radar sub-views keep distinct child routes', () => {
-  // 新地址挂在 /SM/trend/* 下；旧 /trend/* 仍可解析。
+  // 新地址挂在 /GTM/trend/* 下；旧 /SM、/media 与 /trend/* 仍可解析。
+  assert.match(store, /'\/gtm\/trend\/keywords': 'keywords'/);
+  assert.match(store, /'\/gtm\/trend\/videos': 'videos'/);
+  assert.match(store, /'\/gtm\/trend\/creators': 'creators'/);
   assert.match(store, /'\/SM\/trend\/keywords': 'keywords'/);
-  assert.match(store, /'\/SM\/trend\/videos': 'videos'/);
-  assert.match(store, /'\/SM\/trend\/creators': 'creators'/);
   assert.match(store, /'\/media\/trend\/keywords': 'keywords'/);
-  assert.match(store, /const targetPath = `\/SM\/trend\/\$\{RADAR_VIEW_SEGMENT\[view\]\}`/);
+  assert.match(store, /const targetPath = `\/GTM\/trend\/\$\{RADAR_VIEW_SEGMENT\[view\]\}`/);
   assert.match(store, /getRadarViewFromPathname/);
   assert.match(store, /syncRadarViewURL/);
 });

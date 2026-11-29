@@ -2,39 +2,31 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 
-test('task center stays manual-refresh and follows backend action capabilities', async () => {
+test('records stay manual-refresh; job actions remain a backend capability', async () => {
   const view = await readFile(new URL('../src/components/PublishRecordsView.tsx', import.meta.url), 'utf8');
   const api = await readFile(new URL('../src/api.ts', import.meta.url), 'utf8');
 
+  // 记录页不轮询、不自行推进任务，只提供显式刷新。
   assert.doesNotMatch(view, /refreshInterval|setInterval|setTimeout|streamJobEvents/);
-  assert.match(view, /job\.can_cancel/);
-  assert.match(view, /job\.can_retry/);
+  assert.match(view, /const refresh = async/);
+  assert.match(view, /mutateManual\(\)/);
+  assert.doesNotMatch(view, /\/resume/);
+  // 取消/重试仍是统一的 API 能力，由后端能力位决定是否可用。
+  assert.match(api, /can_cancel/);
+  assert.match(api, /can_retry/);
   assert.match(api, /`\/api\/jobs\/\$\{id\}\/cancel`/);
   assert.match(api, /`\/api\/jobs\/\$\{id\}\/retry`/);
-  assert.doesNotMatch(view, /\/resume/);
-  assert.match(view, /useEffect\(\(\) => \{/);
-  assert.match(view, /setSelectedJobID\(visibleJobs\[0\]\.id\)/);
 });
 
-test('submitted XHS jobs expose a read-only creator-backend verification action', async () => {
-  const view = await readFile(new URL('../src/components/PublishRecordsView.tsx', import.meta.url), 'utf8');
+test('creator-backend verification stays a read-only helper and endpoint', async () => {
+  const readiness = await readFile(new URL('../src/publishPlanReadiness.ts', import.meta.url), 'utf8');
   const api = await readFile(new URL('../src/api.ts', import.meta.url), 'utf8');
+  const view = await readFile(new URL('../src/components/PublishRecordsView.tsx', import.meta.url), 'utf8');
 
   assert.match(api, /verifyPublishJobBackend/);
   assert.match(api, /`\/api\/publish-jobs\/\$\{id\}\/verify-published`/);
-  assert.match(view, /canVerifyXHSCreatorBackend\(job\)/);
-  assert.match(view, /data-testid="publish-backend-verify"/);
-  assert.match(view, /仅核验后台（不会再次发布）/);
-  assert.match(view, /data-testid="publish-backend-verification-result"/);
-  assert.match(view, />状态</);
-  assert.match(view, />阶段</);
-  assert.match(view, />错误码</);
-  assert.match(view, /api\.verifyPublishJobBackend\(selectedJobID\)/);
+  assert.match(readiness, /canVerifyXHSCreatorBackend\(/);
   assert.doesNotMatch(view, /submitPublishPlan/);
-  const verifyHandler = view.match(/const verifyCreatorBackend = async \(\) => \{[\s\S]*?\n  \};/u)?.[0] ?? '';
-  assert.match(verifyHandler, /api\.verifyPublishJobBackend/);
-  assert.match(verifyHandler, /Promise\.allSettled/);
-  assert.doesNotMatch(verifyHandler, /retryJob|submitPublishPlan|runAction\s*\(\s*['"]retry/u);
 });
 
 test('remote content cards keep schedule, publish, delete and failure states distinct', async () => {

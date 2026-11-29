@@ -18,6 +18,12 @@ func TestCreationDraftRequiresManualConfirmationForLocalRevise(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer server.Close()
+	// The server seeds demo content on startup; the contract here is that the
+	// blocked request adds nothing, so compare against the seeded baseline.
+	var before int
+	if err := server.db.QueryRow(`SELECT COUNT(*) FROM contents`).Scan(&before); err != nil {
+		t.Fatal(err)
+	}
 
 	recorder := httptest.NewRecorder()
 	server.ServeHTTP(recorder, httptest.NewRequest(http.MethodPost, "/api/creation/drafts", bytes.NewBufferString(`{
@@ -28,8 +34,8 @@ func TestCreationDraftRequiresManualConfirmationForLocalRevise(t *testing.T) {
 		t.Fatalf("status=%d body=%s", recorder.Code, recorder.Body.String())
 	}
 	var count int
-	if err := server.db.QueryRow(`SELECT COUNT(*) FROM contents`).Scan(&count); err != nil || count != 0 {
-		t.Fatalf("blocked creation draft persisted count=%d err=%v", count, err)
+	if err := server.db.QueryRow(`SELECT COUNT(*) FROM contents`).Scan(&count); err != nil || count != before {
+		t.Fatalf("blocked creation draft persisted count=%d (before=%d) err=%v", count, before, err)
 	}
 }
 
