@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"fmt"
 	"mime/multipart"
 	"net/http"
 	"net/http/httptest"
@@ -37,7 +38,7 @@ func TestKnowledgeHTTPMixedImportSearchAndCitedAssist(t *testing.T) {
 
 	var body bytes.Buffer
 	writer := multipart.NewWriter(&body)
-	if err := writer.WriteField("base_id", "1"); err != nil {
+	if err := writer.WriteField("base_id", fmt.Sprint(base.ID)); err != nil {
 		t.Fatal(err)
 	}
 	if err := writer.WriteField("source_name", "编导/voice.md"); err != nil {
@@ -70,23 +71,29 @@ func TestKnowledgeHTTPMixedImportSearchAndCitedAssist(t *testing.T) {
 		!strings.Contains(importResponse.Body.String(), `"run_id":`) {
 		t.Fatalf("import status=%d body=%s", importResponse.Code, importResponse.Body.String())
 	}
+	var importRun struct {
+		RunID int64 `json:"run_id"`
+	}
+	if err := json.Unmarshal(importResponse.Body.Bytes(), &importRun); err != nil || importRun.RunID <= 0 {
+		t.Fatalf("import run=%+v err=%v", importRun, err)
+	}
 	basesResponse := httptest.NewRecorder()
 	server.ServeHTTP(basesResponse, httptest.NewRequest(http.MethodGet, "/api/knowledge/bases", nil))
 	if basesResponse.Code != http.StatusOK ||
 		!strings.Contains(basesResponse.Body.String(), `"document_count":1`) ||
 		!strings.Contains(basesResponse.Body.String(), `"chunk_count":1`) ||
-		!strings.Contains(basesResponse.Body.String(), `"latest_import":{"id":1`) {
+		!strings.Contains(basesResponse.Body.String(), `"latest_import":{"id":`) {
 		t.Fatalf("base summary status=%d body=%s", basesResponse.Code, basesResponse.Body.String())
 	}
 	runResponse := httptest.NewRecorder()
-	server.ServeHTTP(runResponse, httptest.NewRequest(http.MethodGet, "/api/knowledge/imports/1", nil))
+	server.ServeHTTP(runResponse, httptest.NewRequest(http.MethodGet, fmt.Sprintf("/api/knowledge/imports/%d", importRun.RunID), nil))
 	if runResponse.Code != http.StatusOK ||
 		!strings.Contains(runResponse.Body.String(), `"status":"completed_with_errors"`) ||
 		!strings.Contains(runResponse.Body.String(), `"failed_files":1`) {
 		t.Fatalf("run status=%d body=%s", runResponse.Code, runResponse.Body.String())
 	}
 	documentsResponse := httptest.NewRecorder()
-	server.ServeHTTP(documentsResponse, httptest.NewRequest(http.MethodGet, "/api/knowledge/documents?base_id=1", nil))
+	server.ServeHTTP(documentsResponse, httptest.NewRequest(http.MethodGet, fmt.Sprintf("/api/knowledge/documents?base_id=%d", base.ID), nil))
 	if documentsResponse.Code != http.StatusOK ||
 		!strings.Contains(documentsResponse.Body.String(), "编导/voice.md") ||
 		!strings.Contains(documentsResponse.Body.String(), "broken.pdf") {
@@ -95,19 +102,20 @@ func TestKnowledgeHTTPMixedImportSearchAndCitedAssist(t *testing.T) {
 
 	searchResponse := httptest.NewRecorder()
 	server.ServeHTTP(searchResponse, httptest.NewRequest(http.MethodPost, "/api/knowledge/search",
-		bytes.NewBufferString(`{"base_ids":[1],"query":"自然可信","top_k":6}`)))
+		bytes.NewBufferString(fmt.Sprintf(`{"base_ids":[%d],"query":"自然可信","top_k":6}`, base.ID))))
 	if searchResponse.Code != http.StatusOK || !strings.Contains(searchResponse.Body.String(), "voice.md") {
 		t.Fatalf("search status=%d body=%s", searchResponse.Code, searchResponse.Body.String())
 	}
 
+	chunkID := firstKnowledgeChunkID(t, server, base.ID)
 	var modelPrompt string
 	server.completeAI = func(_ context.Context, _, prompt string) (string, error) {
 		modelPrompt = prompt
-		return "引用知识后的草稿 [KB:1]", nil
+		return fmt.Sprintf("引用知识后的草稿 [KB:%d]", chunkID), nil
 	}
 	assistResponse := httptest.NewRecorder()
 	server.ServeHTTP(assistResponse, httptest.NewRequest(http.MethodPost, "/api/content-assist",
-		bytes.NewBufferString(`{"action":"rewrite","body":"请改写","allow_external":true,"use_knowledge":true,"knowledge_base_ids":[1],"knowledge_query":"自然可信"}`)))
+		bytes.NewBufferString(fmt.Sprintf(`{"action":"rewrite","body":"请改写","allow_external":true,"use_knowledge":true,"knowledge_base_ids":[%d],"knowledge_query":"自然可信"}`, base.ID))))
 	if assistResponse.Code != http.StatusOK ||
 		!strings.Contains(assistResponse.Body.String(), `"chunk_id"`) ||
 		!strings.Contains(modelPrompt, "[KB:") ||
@@ -139,6 +147,10 @@ func TestAlphaNotesPresetImportsOnlyReviewedLocalKnowledgeTree(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer server.Close()
+	seeded, err := server.db.ListKnowledgeBases()
+	if err != nil {
+		t.Fatal(err)
+	}
 	defaultBase, err := server.db.CreateKnowledgeBase("普通资料", "手动文件和文件夹导入")
 	if err != nil {
 		t.Fatal(err)
@@ -151,8 +163,8 @@ func TestAlphaNotesPresetImportsOnlyReviewedLocalKnowledgeTree(t *testing.T) {
 		t.Fatalf("preset import status=%d body=%s", response.Code, response.Body.String())
 	}
 	items, err := server.db.ListKnowledgeBases()
-	if err != nil || len(items) != 2 {
-		t.Fatalf("knowledge bases=%+v err=%v", items, err)
+	if err != nil || len(items) != len(seeded)+2 {
+		t.Fatalf("knowledge bases=%+v err=%v (seeded=%d)", items, err, len(seeded))
 	}
 	for _, item := range items {
 		if item.ID == defaultBase.ID && item.DocumentCount != 0 {
@@ -177,13 +189,13 @@ func TestKnowledgeBaseUpdateAndDeleteKeepAPIConsistent(t *testing.T) {
 		t.Fatal(err)
 	}
 	update := httptest.NewRecorder()
-	server.ServeHTTP(update, httptest.NewRequest(http.MethodPatch, "/api/knowledge/bases/1",
+	server.ServeHTTP(update, httptest.NewRequest(http.MethodPatch, fmt.Sprintf("/api/knowledge/bases/%d", base.ID),
 		bytes.NewBufferString(`{"name":"新名称","description":"更新说明","top_k":8,"max_context_chars":9000}`)))
 	if update.Code != http.StatusOK || !strings.Contains(update.Body.String(), `"name":"新名称"`) {
 		t.Fatalf("update status=%d body=%s", update.Code, update.Body.String())
 	}
 	remove := httptest.NewRecorder()
-	server.ServeHTTP(remove, httptest.NewRequest(http.MethodDelete, "/api/knowledge/bases/1", nil))
+	server.ServeHTTP(remove, httptest.NewRequest(http.MethodDelete, fmt.Sprintf("/api/knowledge/bases/%d", base.ID), nil))
 	if remove.Code != http.StatusNoContent {
 		t.Fatalf("delete status=%d body=%s", remove.Code, remove.Body.String())
 	}

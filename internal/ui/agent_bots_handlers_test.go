@@ -61,19 +61,20 @@ func TestAgentBotRoutesCRUDRoundTrip(t *testing.T) {
 	if err := json.Unmarshal(listed.Body.Bytes(), &listBody); err != nil {
 		t.Fatal(err)
 	}
-	// The hub seeds one built-in main Agent row on startup; the CRUD contract
-	// here is about the persona this test just created, so exclude that row.
-	userBots := 0
-	var createdFound bool
+	// The hub seeds the built-in Agent row plus the Guanying hackathon roster on
+	// startup. The CRUD contract here is about the persona this test created,
+	// so only require that it appears exactly once and the seeded rows remain.
+	createdAppearances := 0
 	for _, bot := range listBody.Bots {
-		if bot.ID == agenthub.BuiltinAlphaAgentID {
-			continue
+		if bot.ID == createBody.Bot.ID {
+			createdAppearances++
 		}
-		userBots++
-		createdFound = createdFound || bot.ID == createBody.Bot.ID
 	}
-	if userBots != 1 || !createdFound {
-		t.Fatalf("list body=%s", listed.Body.String())
+	if createdAppearances != 1 {
+		t.Fatalf("created bot appearances=%d list=%s", createdAppearances, listed.Body.String())
+	}
+	if len(listBody.Bots) < 2 {
+		t.Fatalf("seeded roster missing from list: %s", listed.Body.String())
 	}
 
 	updated := agentBotRequest(t, server, http.MethodPut, "/api/agent-bots/"+createBody.Bot.ID, `{"role":"内容策划","effort":""}`)

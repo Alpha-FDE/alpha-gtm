@@ -54,7 +54,12 @@ try {
   events.push("error:" + String(error?.message ?? error))
 }
 process.stdout.write(JSON.stringify(events))`
-	output, err := exec.CommandContext(ctx, "node", "--input-type=module", "--eval", bootstrap).CombinedOutput()
+	// Feed the program on stdin instead of --eval: the generated publish program
+	// can exceed the kernel's per-argument limit (E2BIG, seen on Linux CI as
+	// "argument list too long"), while stdin has no such ceiling.
+	cmd := exec.CommandContext(ctx, "node", "--input-type=module")
+	cmd.Stdin = strings.NewReader(bootstrap)
+	output, err := cmd.CombinedOutput()
 	if err != nil {
 		return fmt.Errorf("manual handoff fake runner failed: %v\n%s", err, output)
 	}

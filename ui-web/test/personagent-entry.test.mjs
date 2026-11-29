@@ -28,16 +28,19 @@ test('Bot is the third segment and opens a real Bot page', () => {
   assert.equal(matches.length, 1, 'workspace-mode-bot should be unique');
   // The segment switches the workspace tab; it must not just reopen a drawer.
   assert.match(layout, /data-testid="workspace-mode-bot"[\s\S]{0,400}onClick=\{\(\) => setActiveTab\('bot'\)\}/);
-  assert.match(layout, /\{\(\['media', 'shop'\] as ProductMode\[\]\)\.filter\(\(mode\) => mode !== 'shop' \|\| SHOP_MODE_ENABLED\)\.map/);
-  // Label stays short so three segments fit; the full name lives in the tooltip.
-  assert.match(layout, /tracking-tight">Bot</);
+  // 侧栏只剩两个真实入口：GTM 与 Bot。Shop 仍隐藏，不渲染第三个按钮。
+  assert.match(layout, /data-testid="workspace-mode-media"/);
+  assert.doesNotMatch(layout, /workspace-mode-shop/);
+  // Label stays short; the full name lives in the tooltip.
+  assert.match(layout, /tracking-tight">Bot 团队</);
   assert.doesNotMatch(layout, /tracking-tight">PersonAgent</);
 });
 
-test('the three segments highlight exclusively', () => {
-  // On the Bot page neither Media nor Shop may keep the active thumb, or the
-  // user sees "still Media" after clicking Bot.
-  assert.match(layout, /const isCurrent = activeTab !== 'bot' && productMode === mode/);
+test('the GTM and Bot segments highlight exclusively', () => {
+  // On the Bot page the GTM segment must drop its active thumb, otherwise the
+  // user sees "still GTM" after clicking Bot (and vice versa).
+  assert.match(layout, /aria-pressed=\{activeTab !== 'bot'\}/);
+  assert.match(layout, /activeTab !== 'bot'\s*\n?\s*\?\s*'alpha-glass-thumb text-brand-fg'/);
   assert.match(layout, /activeTab === 'bot'\s*\n?\s*\?\s*'alpha-glass-thumb text-brand-fg'/);
   assert.match(layout, /aria-pressed=\{activeTab === 'bot'\}/);
 });

@@ -7,19 +7,6 @@ const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
 const workspacePath = '../src/components/BotWorkspacePanel.tsx';
 const detailPath = '../src/components/BotDetailPanel.tsx';
 
-/** 工作位置数组里单个选项的源码块（按 id 切到下一个 `{ id:` 之前）。 */
-function placeBlock(source, id) {
-  const arrayStart = source.indexOf('const places: readonly PlaceOption[] = [');
-  assert.ok(arrayStart > 0, 'missing places array');
-  const arrayEnd = source.indexOf('\n  ];', arrayStart);
-  assert.ok(arrayEnd > arrayStart, 'places array should be closed');
-  const places = source.slice(arrayStart, arrayEnd);
-  const start = places.indexOf(`id: '${id}'`);
-  assert.ok(start > 0, `missing place option ${id}`);
-  const next = places.indexOf('{ id: ', start + 1);
-  return places.slice(start, next === -1 ? undefined : next);
-}
-
 test('电脑 tab 复刻 OMB 的 屏幕 | 浏览器 | 数据 | 文件 分段与右侧关闭', async () => {
   const panel = await read(workspacePath);
 
@@ -55,14 +42,15 @@ test('屏幕卡片直接显示 EgoLite Space 实时画面，不再要求 macOS �
   // 屏幕 = Space 的当前页面，只读、3 秒刷新。
   assert.match(panel, /screenFrame\?\.src/);
   assert.match(panel, /data-testid="bot-workspace-screen-frame"/);
-  assert.match(panel, /画面来自 EgoLite Space 的当前页面/);
   // 屏幕 tab 不需要先选 Space：选择器只在浏览器 tab 出现。
-  const screenBlock = panel.slice(panel.indexOf("tab === 'screen'"), panel.indexOf("tab === 'browser'"));
+  const screenBlock = panel.slice(panel.indexOf("{tab === 'screen' ? ("), panel.indexOf("{tab === 'browser' ? ("));
   assert.ok(screenBlock.length > 0);
   assert.doesNotMatch(screenBlock, /liveSpacePicker/);
   // 实时画面可以暂停，并显示更新时间。
   assert.match(panel, /data-testid="bot-workspace-screen-pause"/);
-  assert.match(panel, /更新于/);
+  // 只留一行真实状态（实时/已暂停 + 取帧时间），不再写截图来源之类的噪音。
+  assert.match(panel, /data-testid="bot-workspace-screen-note"/);
+  assert.match(panel, /\{screenPaused \? '已暂停' : '实时'\}/);
 
   // 不再出现桌面截屏/授权入口，也不调用桌面接口。
   assert.doesNotMatch(panel, /getDesktopScreen/);
@@ -76,34 +64,21 @@ test('屏幕卡片直接显示 EgoLite Space 实时画面，不再要求 macOS �
   assert.match(panel, /data-testid="bot-workspace-screen-fallback"/);
 });
 
-test('工作位置 2×3：只有浏览器是真实入口，其余全部 fail-closed', async () => {
+test('不再虚构工作位置：只保留 EgoLite 真实 Space 入口', async () => {
   const panel = await read(workspacePath);
 
-  assert.match(panel, /grid-cols-2/);
-  for (const label of ['自动', '云端桌面', '私有桌面', '这台电脑', '浏览器', '关闭']) {
-    assert.match(panel, new RegExp(`label: '${label}'`), `missing place ${label}`);
+  // 旧的 2×3 工作位置卡片（自动 / 云端桌面 / 私有桌面 / 这台电脑 / 关闭）整体移除：
+  // 没有后端支撑的位置不再摆到界面上。
+  assert.doesNotMatch(panel, /PlaceOption/);
+  assert.doesNotMatch(panel, /const places/);
+  assert.doesNotMatch(panel, /grid-cols-2/);
+  for (const label of ['云端桌面', '私有桌面']) {
+    assert.doesNotMatch(panel, new RegExp(label), `${label} must not be promised`);
   }
-  // 六个位置只有一个是可点的。
-  const enabled = panel.match(/available: true/g) ?? [];
-  assert.equal(enabled.length, 1, 'exactly one place may be enabled');
-
-  const browser = placeBlock(panel, 'browser');
-  assert.match(browser, /available: true/);
-  // 浏览器位置不是跳转：选中在本面板看 Space 实时画面。
-  assert.match(browser, /setTab\('browser'\)/);
-  assert.doesNotMatch(browser, /setActiveTab\('fleet'\)/);
-
-  for (const id of ['auto', 'cloud', 'private', 'local', 'off']) {
-    const block = placeBlock(panel, id);
-    assert.match(block, /available: false/, `${id} must stay disabled`);
-    assert.match(block, /未接入|没有独立电脑|没有受控桌面/, `${id} must say why it cannot switch`);
-    assert.doesNotMatch(block, /setActiveTab/, `${id} must not navigate`);
-  }
-  // 「关闭」和「浏览器」互斥：不在看画面时才是当前态，不装成已连接。
-  assert.match(placeBlock(panel, 'off'), /current: tab !== 'browser'/);
-  assert.match(placeBlock(panel, 'browser'), /current: tab === 'browser'/);
-  assert.match(panel, /aria-pressed=\{place\.current === true\}/);
-  assert.match(panel, /disabled=\{!place\.available\}/);
+  // 留下的都是真实入口：选一个实时 Space、看只读画面、接管后显式取帧。
+  assert.match(panel, /setSelectedLiveSpaceID/);
+  assert.match(panel, /takeBackAndPreview/);
+  assert.match(panel, /data-testid=\{`bot-workspace-space-\$\{space\.id\}`\}/);
 });
 
 test('只使用现有只读能力：healthz / ego doctor / ego spaces，不调没有的桌面接口', async () => {

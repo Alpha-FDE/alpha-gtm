@@ -25,15 +25,17 @@ test('agent-first shell keeps domain tools, scoped conversations and contextual 
   // neutral text badge, the product name is just Alpha Agent.
   assert.doesNotMatch(drawer, /Alpha Agent · Codex/);
   assert.match(drawer, /PROVIDER_DISPLAY/);
-  // `custom` 是 next 供应商（OpenCode 适配器执行），不再借 DeepSeek 鲸鱼标。
-  assert.doesNotMatch(drawer, /deepseek-logo\.svg/);
+  // 供应商身份由 logo/徽标表达；opencode 组明确标注 NEXT · DeepSeek。
+  assert.match(drawer, /opencode: \{ name: 'NEXT · DeepSeek'/);
+  assert.match(drawer, /custom: \{ name: 'next'/);
 
   assert.match(context, /AGENT_CONTEXT_OPEN_EVENT/);
   assert.match(context, /if \(!selection\) return null/);
   assert.match(context, /在 EgoLite 中打开/);
   assert.doesNotMatch(context, /setInterval|refreshInterval|screenshotBase64/);
 
-  assert.match(store, /DEFAULT_AGENT_PROVIDER = 'dsh'/);
+  assert.match(store, /DEFAULT_AGENT_PROVIDER = 'opencode'/);
+  assert.match(drawer, /DEFAULT_PROVIDER: AgentHubProviderID = 'dsh'/);
   assert.match(store, /requestedAgentConversationID/);
   assert.match(store, /activeTab: 'agent'/);
 });

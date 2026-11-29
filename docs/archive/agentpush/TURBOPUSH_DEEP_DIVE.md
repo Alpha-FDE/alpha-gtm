@@ -97,7 +97,7 @@ Alpha-Nexus 针对这个缺陷采用以下真源，不复制 Turbo 的加密实�
 
 ## 3. `.turbopush` 实时运行目录深度解剖
 
-本机的 `/Users/albert/.turbopush` 与进程路径中显示的 `/Users/albert/.TurboPush` inode 相同；这是 macOS 大小写不敏感文件系统上的同一目录，不是两套数据。目录约 121 MB，根权限 `0700`。
+本机的 `~/.turbopush` 与进程路径中显示的 `~/.TurboPush` inode 相同；这是 macOS 大小写不敏感文件系统上的同一目录，不是两套数据。目录约 121 MB，根权限 `0700`。
 
 ### 3.1 目录职责
 

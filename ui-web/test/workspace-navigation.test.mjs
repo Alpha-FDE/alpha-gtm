@@ -20,8 +20,8 @@ test('workspace navigation exposes the Ego hierarchy and keeps removed products 
     assert.doesNotMatch(layout, new RegExp(`id: '${removed}'`));
   }
   assert.match(layout, /data-testid={`nav-\$\{workspace\.id\}`}/);
-  assert.match(layout, /label: '浏览器与账号'/);
-  assert.match(layout, /label: '内容库'/);
+  assert.match(layout, /label: '浏览器管理'/);
+  assert.match(layout, /label: '素材裂变'/);
   assert.match(layout, /matches: \['settings', 'proxies', 'skills', 'logs'\]/);
   assert.match(layout, /label: '趋势雷达'/);
   assert.doesNotMatch(layout, /subnav-|const navItems =/);
@@ -65,11 +65,12 @@ test('workspace navigation exposes the Ego hierarchy and keeps removed products 
 
   assert.match(publishWorkspace, /data-testid="publish-workspace"/);
   assert.match(publishWorkspace, /<PublishView embedded/);
-  for (const section of ['video', 'graph_text', 'article']) {
-    assert.match(socialWorkspace, new RegExp(`id: '${section}'`));
-  }
-  assert.match(socialWorkspace, /<LocalContentView kind=\{section\} domain=\{domain\}[^>]*\/>/);
-  assert.match(localContent, /setCreateType\(kind\)/);
+  // 素材裂变页现在是“原片 → 多语种成片”，不再按 video/graph_text/article
+  // 分栏；内容库仍保留在 LocalContentView 里，由其它入口复用。
+  assert.match(socialWorkspace, /FISSION_OUTPUTS/);
+  assert.match(socialWorkspace, /素材裂变/);
+  assert.match(socialWorkspace, /startFission/);
+  assert.match(localContent, /export function LocalContentView/);
   assert.match(localContent, /data-testid="local-content-title"/);
   assert.match(localContent, /data-testid="local-content-video-file"/);
   assert.match(localContent, /data-testid="local-content-body"/);

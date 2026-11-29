@@ -13,23 +13,25 @@ test('workspace mode defines a persisted media/shop contract', async () => {
   assert.match(source, /platformCodesForMode/);
 });
 
-test('store and layout expose a shared media/shop switch with safe shop navigation', async () => {
+test('store and layout expose GTM/Bot entries and keep shop hidden until enabled', async () => {
   const store = await read('../src/store.ts');
   const layout = await read('../src/components/Layout.tsx');
+  const modeSource = await read('../src/workspaceMode.ts');
   assert.match(store, /productMode/);
   assert.match(store, /setProductMode/);
   assert.match(store, /isTabAvailableForMode/);
+  // Shop 入口暂时隐藏（SHOP_MODE_ENABLED=false）；侧栏只暴露 GTM 与 Bot
+  // 两个真实入口，但 store 与路由仍保留 shop 契约，方便后续打开。
+  assert.equal(modeSource.includes('SHOP_MODE_ENABLED = false'), true);
   assert.match(layout, /data-testid="workspace-mode-switch"/);
-  assert.match(layout, /'Media'/);
-  assert.match(layout, /'Shop'/);
-  assert.match(layout, /Clapperboard/);
-  assert.match(layout, /Store/);
-  assert.match(layout, /aria-label=\{`切换到 \$\{modeLabel\} 模式`\}/);
-  assert.match(layout, /setProductMode/);
-  assert.match(layout, /浏览器与店铺/);
-  assert.match(layout, /经营总览/);
-  assert.match(layout, /workspace\.id === 'social'/);
-  assert.match(layout, /workspace\.id === 'knowledge'/);
+  assert.match(layout, /data-testid="workspace-mode-media"/);
+  assert.match(layout, /data-testid="workspace-mode-bot"/);
+  assert.match(layout, /aria-label="切换到 GTM"/);
+  assert.match(layout, /aria-label="打开 Bot 页面"/);
+  assert.doesNotMatch(layout, /workspace-mode-shop/);
+  assert.doesNotMatch(layout, /Clapperboard/);
+  assert.doesNotMatch(layout, /经营总览/);
+  assert.match(layout, /workspace\.id === 'ego'/);
   assert.doesNotMatch(layout, /label: '运行监控'/);
   assert.match(store, /mode === 'shop' \? 'shop'/);
 });

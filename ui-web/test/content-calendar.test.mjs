@@ -25,11 +25,11 @@ test('content calendar is a read-only month grid over existing publish APIs', as
   assert.match(view, /dayEntries\.slice\(0, 4\)/);
 });
 
-test('content calendar registers as its own workspace without breaking removal gates', () => {
-  assert.match(layout, /id: 'calendar'/);
-  assert.match(layout, /label: '内容日历'/);
+test('content calendar stays reachable without returning to the sidebar', () => {
+  // GTM 改版后内容日历不再是侧栏一级入口，但 /calendar 深链与视图仍然可用。
   assert.match(app, /case 'calendar':\s*return <ContentCalendarView \/>;/);
-  assert.match(store, /'xhs-data', 'calendar', 'agent',/);
+  assert.match(store, /'calendar'/);
+  assert.doesNotMatch(layout, /id: 'calendar'/);
   // 历史移除决策保持有效：不以 header toggle 形态回归，也不复活已移除产品。
   assert.doesNotMatch(layout, /content-calendar-toggle/);
   for (const removed of ['creation', 'browser', 'ai-image']) {

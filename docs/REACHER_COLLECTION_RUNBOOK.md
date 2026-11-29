@@ -9,14 +9,14 @@
 
 | 项 | 值 |
 | --- | --- |
-| 程序 | `/Users/albert/Documents/project/App/Alpha-Nexus-egolite/bin/alpha-nexus-egolite` |
+| 程序 | `./bin/alpha-nexus-egolite`（或 `go run ./cmd/alpha-nexus-egolite`） |
 | 数据目录 | `~/.alpha-nexus-egolite`（默认，无需指定） |
 | 当前版本 | 0.2.0 |
 
 建议先设一个别名，后面命令更短：
 
 ```bash
-ANX=/Users/albert/Documents/project/App/Alpha-Nexus-egolite/bin/alpha-nexus-egolite
+ANX=./bin/alpha-nexus-egolite
 ```
 
 **先读，再写。** 第 1 节全部是只读的，先跑通再碰采集。

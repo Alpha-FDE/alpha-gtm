@@ -147,6 +147,9 @@ func (r *Runtime) Run(parent context.Context, program string, result any) error 
 	stderr := newBoundedOutput(budget)
 	command.Stdout = stdout
 	command.Stderr = stderr
+	// A hung runtime may leave descendants holding the output pipes after the
+	// direct child is killed. WaitDelay closes them so the timeout is honoured.
+	command.WaitDelay = 250 * time.Millisecond
 	runErr := command.Run()
 	if ctx.Err() == context.DeadlineExceeded {
 		return fmt.Errorf("EGO_RUNTIME_TIMEOUT")

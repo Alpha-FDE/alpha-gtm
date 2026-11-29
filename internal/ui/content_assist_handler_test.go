@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -15,6 +16,18 @@ import (
 	"alpha-nexus-egolite/internal/db"
 	"alpha-nexus-egolite/internal/knowledge"
 )
+
+// firstKnowledgeChunkID returns the lowest chunk ID stored for a base. Chunk
+// IDs are global row IDs, and the server seeds its own knowledge base on
+// startup, so tests must read the real ID instead of assuming it starts at 1.
+func firstKnowledgeChunkID(t *testing.T, server *Server, baseID int64) int64 {
+	t.Helper()
+	var chunkID int64
+	if err := server.db.QueryRow(`SELECT id FROM knowledge_chunks WHERE base_id=? ORDER BY id LIMIT 1`, baseID).Scan(&chunkID); err != nil {
+		t.Fatalf("read chunk id for base %d: %v", baseID, err)
+	}
+	return chunkID
+}
 
 type recordingContentAssistBackend struct {
 	calls int
@@ -101,13 +114,14 @@ func TestContentAssistLocalDraftUsesExplicitKnowledgeWithCitations(t *testing.T)
 	}); err != nil {
 		t.Fatal(err)
 	}
+	chunkID := firstKnowledgeChunkID(t, server, base.ID)
 	req := httptest.NewRequest(http.MethodPost, "/api/content-assist", bytes.NewBufferString(
-		`{"action":"script","title":"观众收益","body":"生成脚本","use_knowledge":true,"knowledge_base_ids":[1],"knowledge_query":"观众 获得"}`,
+		fmt.Sprintf(`{"action":"script","title":"观众收益","body":"生成脚本","use_knowledge":true,"knowledge_base_ids":[%d],"knowledge_query":"观众 获得"}`, base.ID),
 	))
 	recorder := httptest.NewRecorder()
 	server.handleAPIContentAssist(recorder, req)
-	if recorder.Code != http.StatusOK || !strings.Contains(recorder.Body.String(), "[KB:1]") ||
-		!strings.Contains(recorder.Body.String(), `"chunk_id":1`) || !strings.Contains(recorder.Body.String(), `"external":false`) {
+	if recorder.Code != http.StatusOK || !strings.Contains(recorder.Body.String(), fmt.Sprintf("[KB:%d]", chunkID)) ||
+		!strings.Contains(recorder.Body.String(), fmt.Sprintf(`"chunk_id":%d`, chunkID)) || !strings.Contains(recorder.Body.String(), `"external":false`) {
 		t.Fatalf("status=%d body=%s", recorder.Code, recorder.Body.String())
 	}
 }
@@ -307,7 +321,7 @@ func TestContentAssistUsesSelectedKnowledgeBaseLimits(t *testing.T) {
 		return "结果", nil
 	}
 	req := httptest.NewRequest(http.MethodPost, "/api/content-assist", bytes.NewBufferString(
-		`{"action":"script","title":"主题","body":"正文","allow_external":true,"use_knowledge":true,"knowledge_base_ids":[1],"knowledge_query":"前三秒建立冲突"}`,
+		fmt.Sprintf(`{"action":"script","title":"主题","body":"正文","allow_external":true,"use_knowledge":true,"knowledge_base_ids":[%d],"knowledge_query":"前三秒建立冲突"}`, base.ID),
 	))
 	recorder := httptest.NewRecorder()
 	server.handleAPIContentAssist(recorder, req)
@@ -335,15 +349,16 @@ func TestContentAssistReturnsOnlyCitationsTheModelActuallyUses(t *testing.T) {
 	}); err != nil {
 		t.Fatal(err)
 	}
+	chunkID := firstKnowledgeChunkID(t, server, base.ID)
 	server.completeAI = func(_ context.Context, _, _ string) (string, error) {
-		return "脚本引用 [KB:1]", nil
+		return fmt.Sprintf("脚本引用 [KB:%d]", chunkID), nil
 	}
 	req := httptest.NewRequest(http.MethodPost, "/api/content-assist", bytes.NewBufferString(
-		`{"action":"script","title":"主题","body":"正文","allow_external":true,"use_knowledge":true,"knowledge_base_ids":[1],"knowledge_query":"用户收益"}`,
+		fmt.Sprintf(`{"action":"script","title":"主题","body":"正文","allow_external":true,"use_knowledge":true,"knowledge_base_ids":[%d],"knowledge_query":"用户收益"}`, base.ID),
 	))
 	recorder := httptest.NewRecorder()
 	server.handleAPIContentAssist(recorder, req)
-	if recorder.Code != http.StatusOK || !strings.Contains(recorder.Body.String(), `"chunk_id":1`) {
+	if recorder.Code != http.StatusOK || !strings.Contains(recorder.Body.String(), fmt.Sprintf(`"chunk_id":%d`, chunkID)) {
 		t.Fatalf("status=%d body=%s", recorder.Code, recorder.Body.String())
 	}
 }

@@ -54,12 +54,12 @@ func TestAgentBotRailAggregatesGroupMuteAndUnread(t *testing.T) {
 		if err := json.Unmarshal(recorder.Body.Bytes(), &body); err != nil {
 			t.Fatal(err)
 		}
-		// The hub seeds a built-in main Agent row (and it sorts first as the
-		// primary). This test asserts the rail projection of the persona it just
-		// created, so drop the built-in row from the list under test.
+		// The hub also seeds the built-in main Agent and the Guanying roster.
+		// This test asserts the rail projection of the persona it just created,
+		// so narrow the list to that ID before checking its fields.
 		filtered := body.Bots[:0]
 		for _, bot := range body.Bots {
-			if bot.ID != agenthub.BuiltinAlphaAgentID {
+			if bot.ID == createBody.Bot.ID {
 				filtered = append(filtered, bot)
 			}
 		}
@@ -67,10 +67,14 @@ func TestAgentBotRailAggregatesGroupMuteAndUnread(t *testing.T) {
 		return body
 	}
 
-	// A fresh conversation has no messages, so nothing is unread.
-	if body := readRail(); body.UnreadTotal != 0 || len(body.Bots) != 1 || body.Bots[0].Unread != 0 {
-		t.Fatalf("empty rail = %+v", body)
+	// A fresh conversation has no messages, so this bot contributes nothing.
+	// The hub also seeds its own conversations, so compare against that baseline
+	// instead of assuming a globally zero counter.
+	baseline := readRail()
+	if len(baseline.Bots) != 1 || baseline.Bots[0].Unread != 0 {
+		t.Fatalf("empty rail = %+v", baseline)
 	}
+	baselineUnread := baseline.UnreadTotal
 
 	// One inbound message is the whole unread contract: newer than last_read_at.
 	messageAt := time.Now().Add(-time.Hour).UTC().Format(time.RFC3339Nano)
@@ -80,8 +84,8 @@ func TestAgentBotRailAggregatesGroupMuteAndUnread(t *testing.T) {
 		t.Fatal(err)
 	}
 	body := readRail()
-	if body.UnreadTotal != 1 || body.Bots[0].Unread != 1 {
-		t.Fatalf("unread rail = %+v", body)
+	if body.UnreadTotal != baselineUnread+1 || body.Bots[0].Unread != 1 {
+		t.Fatalf("unread rail = %+v (baseline=%d)", body, baselineUnread)
 	}
 	if body.Bots[0].LastMessage != "服务正忙。请稍后重试。" || body.Bots[0].LastMessageAt != messageAt {
 		t.Fatalf("last message = %+v", body.Bots[0])
@@ -106,8 +110,8 @@ func TestAgentBotRailAggregatesGroupMuteAndUnread(t *testing.T) {
 	if !readResult.Read || readResult.ReadAt == "" || readResult.Untouched != conversationBody.ID {
 		t.Fatalf("read response = %s", read.Body.String())
 	}
-	if body := readRail(); body.UnreadTotal != 0 || body.Bots[0].Unread != 0 {
-		t.Fatalf("rail after read = %+v", body)
+	if body := readRail(); body.UnreadTotal != baselineUnread || body.Bots[0].Unread != 0 {
+		t.Fatalf("rail after read = %+v (baseline=%d)", body, baselineUnread)
 	}
 
 	// The watermark is durable, not a frontend-only flag.

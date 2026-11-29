@@ -86,7 +86,7 @@ func addFeishuCmd(root *cobra.Command) {
 			return nil
 		},
 	}
-	pushContentCmd.Flags().StringVar(&contentDir, "dir", "/Users/albert/Documents/project/output/content-base", "Directory with 成稿方案-*.md drafts")
+	pushContentCmd.Flags().StringVar(&contentDir, "dir", "output/content-base", "Directory with 成稿方案-*.md drafts")
 	pushContentCmd.Flags().BoolVar(&contentDryRun, "dry-run", false, "Print what would be written without calling Feishu")
 
 	exportCmd := &cobra.Command{

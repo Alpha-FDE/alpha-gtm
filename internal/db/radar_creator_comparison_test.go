@@ -86,10 +86,12 @@ func TestRadarCreatorComparisonWindowIsInclusiveAndExcludesOutside(t *testing.T)
 	if err := database.Migrate(); err != nil {
 		t.Fatal(err)
 	}
-	recordCompareCapture(t, database, "douyin", "w1", "边界博主", "2026-11-03T23:00:00+08:00", 1, 0, 0, 0) // 窗外（前）
+	// 窗外样本放在离窗口至少两天处：窗口按宿主本地日历日比较，时区偏移
+	// 最多挪动一天；若只隔几小时，UTC 运行器会把“窗外”样本折算进窗口。
+	recordCompareCapture(t, database, "douyin", "w1", "边界博主", "2026-11-01T23:00:00+08:00", 1, 0, 0, 0) // 窗外（前）
 	recordCompareCapture(t, database, "douyin", "w1", "边界博主", "2026-11-04T12:00:00+08:00", 2, 0, 0, 0) // 窗口起点
 	recordCompareCapture(t, database, "douyin", "w1", "边界博主", "2026-11-05T12:00:00+08:00", 4, 0, 0, 0) // 窗口终点
-	recordCompareCapture(t, database, "douyin", "w1", "边界博主", "2026-11-06T01:00:00+08:00", 8, 0, 0, 0) // 窗外（后）
+	recordCompareCapture(t, database, "douyin", "w1", "边界博主", "2026-11-08T01:00:00+08:00", 8, 0, 0, 0) // 窗外（后）
 
 	from := localDate(t, "2026-11-04T12:00:00+08:00")
 	to := localDate(t, "2026-11-05T12:00:00+08:00")

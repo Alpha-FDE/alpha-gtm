@@ -241,7 +241,7 @@ test('Bot 列表支持按名字和角色搜索', async () => {
 test('Bot 列表每项两行：最后一条消息预览 + 未读/免打扰/主 Bot 标记', async () => {
   const rail = await read(new URL('../src/components/BotRail.tsx', import.meta.url));
   // 第二行是灰色单行预览，没有消息时回落到身份，不会留空
-  assert.match(rail, /const preview = summaryByBotID\.get\(bot\.id\)\?\.last_message \|\| bot\.role \|\| '还没有消息'/);
+  assert.match(rail, /const preview = bot\.role \|\| summaryByBotID\.get\(bot\.id\)\?\.last_message \|\| '点击开启对话'/);
   assert.match(rail, /data-testid=\{`bot-rail-unread-\$\{bot\.id\}`\}/);
   // 铃铛常驻右侧，可直接切换免打扰（参考图每行右侧都有铃铛）
   assert.match(rail, /data-testid=\{bot\.muted \? `bot-rail-muted-\$\{bot\.id\}` : `bot-rail-unmuted-\$\{bot\.id\}`\}/);
@@ -258,11 +258,11 @@ test('Bot 列表按 group_name 分组，组头带数量，未分组归到「其�
   assert.match(rail, /const listBots = visibleBots;/);
   assert.match(rail, /data-testid="bot-rail-chief"/);
   assert.match(rail, /<AlphaPixelMark/);
-  // 置顶提到主 Agent 同一块顶部区域；部门只含未置顶的 Bot，避免同一项出现两次。
-  assert.match(rail, /buildBotSections\(unpinnedBots\)/);
-  assert.match(rail, /const pinnedBots = visibleBots\.filter\(\(bot\) => bot\.pinned\);/);
-  assert.match(rail, /const unpinnedBots = visibleBots\.filter\(\(bot\) => !bot\.pinned\);/);
-  assert.match(rail, /group: '置顶'/);
+  // 置顶不再是独立分区：所有 Bot 留在自己的真实部门里，置顶只影响组内排序与卡片图钉。
+  assert.match(rail, /buildBotSections\(visibleBots\)/);
+  assert.doesNotMatch(rail, /const pinnedBots = visibleBots\.filter/);
+  assert.doesNotMatch(rail, /const unpinnedBots = visibleBots\.filter/);
+  assert.match(rail, /syntheticGroups = new Set\(\['置顶'\]\)/);
   assert.match(rail, /data-testid=\{`bot-rail-group-\$\{section\.group\}`\}/);
   assert.match(rail, /\{section\.bots\.length\}/);
   // 组内顺序沿用后端契约：主 Bot → 置顶 → 新建在前
