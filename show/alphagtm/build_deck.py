@@ -3,7 +3,7 @@
 
 占位符约定：
   __FONT__  Pinyon Script woff2 裸 base64（模板已带 data:font/woff2;base64,）
-  __LOGO__  AlphaFDE 透明 PNG 裸 base64（模板已带 data:image/png;base64,）
+  __LOGO__  AlphaFDE 官方 Logo PNG（等比缩小）裸 base64（模板已带 data:image/png;base64,）
   __ENP__ / __IDP__ / __FRP__   视频封面 JPEG，替换为完整 data:image/jpeg;base64,...
   __ENV__ / __IDV__ / __FRV__   竖屏 MP4，替换为完整 data:video/mp4;base64,...
   __PSHOT_*__  Harness 真实界面截图 JPEG，替换为完整 data:image/jpeg;base64,...
@@ -32,7 +32,7 @@ MP4 = "data:video/mp4;base64,"
 
 FILES = {
     "__FONT__": (ASSETS / "fonts" / "pinyon-script.woff2", ""),
-    "__LOGO__": (ASSETS / "alphafde-logo-710.png", ""),
+    "__LOGO__": (ASSETS / "alphafde-official-logo-256.png", ""),
     "__ENP__": (ASSETS / "sophia-workshop-en-local-clean-web-poster.jpg", JPG),
     "__ENV__": (ASSETS / "sophia-workshop-en-local-clean-web.mp4", MP4),
     "__IDP__": (ASSETS / "sophia-workshop-id-local-clean-web-poster.jpg", JPG),

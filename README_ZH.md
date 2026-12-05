@@ -1,3 +1,5 @@
+<p align="center"><img src="brand/alphafde-official-logo.jpeg" alt="AlphaFDE" width="96" /></p>
+
 # Alpha-Nexus
 
 [English](README.md) · [Alpha-FDE](https://github.com/Alpha-FDE) · [alphafde.cn](https://alphafde.cn)
